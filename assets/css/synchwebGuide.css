@@ -517,3 +517,46 @@ header, footer {
     max-width: 1100px;
     padding: 0 15px;
 }
+
+/* -- Tabbed figure group (mirrors SynchWeb's own tab strip) ----------------- */
+.figtabs { margin: 1.5rem 0; }
+.figtabs-nav {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border-color); padding-bottom: 0;
+}
+.figtabs-nav button {
+    appearance: none; border: 1px solid transparent; border-bottom: none;
+    background: none; cursor: pointer; font: inherit; font-size: 0.9rem;
+    padding: 8px 16px; color: #555; border-radius: 6px 6px 0 0; margin-bottom: -1px;
+}
+.figtabs-nav button:hover { color: var(--ls-blue); background: #f3f6fa; }
+.figtabs-nav button[aria-selected="true"] {
+    background: #fff; border-color: var(--border-color); color: var(--ls-blue);
+    font-weight: 600;
+}
+.figtabs-panel { padding-top: 4px; }
+.figtabs-panel[hidden] { display: none; }
+.figtabs-panel .guide-figure { margin-top: 10px; }
+.figtabs-panel .guide-figure:first-child { margin-top: 0; }
+
+/* Cards that drive a tabbed figure group */
+.info-card[data-figtab] { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.info-card[data-figtab]:hover { border-color: var(--ls-med-blue); }
+.info-card[data-figtab]:focus-visible { outline: 2px solid var(--ls-med-blue); outline-offset: 2px; }
+.info-card[data-figtab].is-active {
+    border-color: var(--ls-med-blue);
+    box-shadow: inset 0 0 0 1px var(--ls-med-blue);
+}
+.info-card[data-figtab]::after {
+    content: "Show this tab \2193";
+    display: block; margin-top: 10px;
+    font-size: 0.78rem; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ls-med-blue);
+}
+.info-card[data-figtab].is-active::after { content: "Showing below \2193"; }
+
+/* Phone screenshots: show the shape, not the pixels. Click to enlarge. */
+.guide-figure.phone img {
+    max-height: 420px; width: auto; max-width: 100%;
+    display: block; margin: 0 auto;
+}

@@ -43,35 +43,98 @@
 
 <h3>Container setup</h3>
 <p>
+  Open your shipment and use <strong>Add Container</strong> on the dewar row.
+</p>
+
+<figure class="guide-figure">
+  <img src="synchweb-samples-shipment.png" alt="The Shipment Contents table with one dewar row; the Add Container button at the right is highlighted in red" width="1500" height="149">
+  <figcaption>The dewar row in <strong>Shipment Contents</strong>. <strong>Add Container</strong> is at the right.</figcaption>
+</figure>
+
+<p>
   Choose a container type &mdash; typically a puck &mdash; and select from your registered containers
   in the dropdown. You can optionally choose an autoprocessing pipeline for priority handling of that
   container's data.
 </p>
 
+<div class="guide-figure-row">
+  <figure class="guide-figure">
+    <img src="synchweb-samples-addcontainer.png" alt="The Add Container page: container type, registered container, priority processing, a Queue For UDC checkbox highlighted in red and ticked, and owner on the left; a puck map on the right with position 1 filled; the Unattended sample table below with two rows entered" width="1500" height="838">
+    <figcaption>The <strong>Add Container</strong> page. The puck map fills in as you enter samples, <strong>Priority Processing</strong> moves one pipeline &mdash; Fast_DP, xia2/XDS or autoPROC &mdash; to the front of the queue for this container, and <strong>Queue For UDC</strong> &mdash; highlighted &mdash; is what hands the puck to <a href="unattended.html">unattended collection</a>.</figcaption>
+  </figure>
+  <figure class="guide-figure">
+    <img src="synchweb-samples-registered.png" alt="The Registered Container dropdown open, listing LS-0011 and LS-0027" width="544" height="347">
+    <figcaption>Pick the puck you are actually shipping from <strong>Registered Container</strong>, so the barcode we scan on arrival matches what you registered.</figcaption>
+  </figure>
+</div>
+<p class="callout"><strong>Queue For UDC greyed out?</strong> It stays disabled until the shipment has a <strong>Safety Level</strong> and its <strong>Scheduling</strong> is set to &ldquo;I am sending pucks for Unattended Data Collection&rdquo;. Both are on the shipment page, not here. See <a href="unattended.html">unattended data collection</a>.</p>
+
+
 <div class="info-grid">
-  <div class="info-card">
+  <div class="info-card" data-figtab="ft-basic" role="button" tabindex="0">
     <h3>Basic fields</h3>
     <p>
       At minimum you need the <strong>protein acronym and name</strong> for each position. Optional
       fields include a barcode, comments, and anomalous scatterer information for phasing pipelines.
     </p>
   </div>
-  <div class="info-card">
+  <div class="info-card" data-figtab="ft-extra" role="button" tabindex="0">
     <h3>Extra fields</h3>
     <p>Additional per-sample metadata beyond the basics &mdash; useful for more detailed tracking or downstream processing.</p>
   </div>
-  <div class="info-card">
-    <h3>Unattended / automated fields</h3>
+  <div class="info-card" data-figtab="ft-udc" role="button" tabindex="0">
+    <h3>Unattended (UDC) fields</h3>
     <p>
-      Parameters used for unattended and automated data collection with MXCuBE3, once enabled on your
-      beamline.
+      What the beamline should do with each sample when it runs
+      <a href="unattended.html">unattended</a>: experiment kind, energy, anomalous, screening method,
+      required and minimum resolution, and how many to collect.
     </p>
   </div>
 </div>
 
-<div class="guide-figure placeholder">
-  <span class="placeholder-label">Screenshot needed</span>
-  The sample table for a puck, with the Basic / Extra Fields / Unattended tabs
+<p>
+  The sample table carries three tabs &mdash; <strong>Basic</strong>, <strong>Extra Fields</strong> and
+  <strong>Unattended (UDC)</strong>. The same rows are underneath each; the tabs change which columns
+  you are filling in.
+</p>
+
+<div class="figtabs" data-figtabs>
+  <div class="figtabs-nav" role="tablist" aria-label="Sample table tabs">
+    <button type="button" role="tab" aria-selected="true" aria-controls="ft-basic" id="ft-basic-tab">Basic</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="ft-extra" id="ft-extra-tab">Extra Fields</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="ft-udc" id="ft-udc-tab">Unattended (UDC)</button>
+  </div>
+
+  <div class="figtabs-panel" id="ft-basic" role="tabpanel" aria-labelledby="ft-basic-tab">
+    <figure class="guide-figure">
+      <img src="synchweb-samples-basic.png" alt="The Basic tab of the sample table with row 1 filled in: Loc, Protein Acronym, Name, Sample Group, Anomalous, Barcode, Comment and Status columns" width="1500" height="183">
+      <figcaption><strong>Basic</strong> &mdash; one row per puck position. Protein acronym and name are the minimum.</figcaption>
+    </figure>
+  </div>
+
+  <div class="figtabs-panel" id="ft-extra" role="tabpanel" aria-labelledby="ft-extra-tab">
+    <figure class="guide-figure">
+      <img src="synchweb-samples-extra.png" alt="The Extra Fields tab of the sample table: User Path, Spacegroup, Unit Cell a b c alpha beta gamma, and SMILES Code columns" width="1500" height="251">
+      <figcaption><strong>Extra Fields</strong> &mdash; what you already know about the crystal: space group, unit cell, a SMILES string for a ligand, and the path your data should land under.</figcaption>
+    </figure>
+  </div>
+
+  <div class="figtabs-panel" id="ft-udc" role="tabpanel" aria-labelledby="ft-udc-tab">
+    <figure class="guide-figure">
+      <img src="synchweb-samples-udc-kind.png" alt="The Unattended (UDC) tab with the Experiment Kind dropdown open, listing native, phasing, ligand, stepped and commissioning, with native ticked" width="1500" height="218">
+      <figcaption><strong>Unattended (UDC)</strong> &mdash; one row per position, telling the beamline what to do with that sample. <strong>Experiment Kind</strong> is what sort of experiment it is: native, phasing, ligand, stepped or commissioning.</figcaption>
+    </figure>
+
+    <figure class="guide-figure">
+      <img src="synchweb-samples-udc-screening.png" alt="The Unattended (UDC) tab with the Screening Method dropdown open, listing None, Better Than and Collect Best N, with Better Than ticked" width="1500" height="175">
+      <figcaption><strong>Screening Method</strong> decides which screened samples go on to a full dataset: <em>None</em>, <em>Better Than</em> a resolution, or <em>Collect Best N</em>. Choosing <em>Better Than</em> enables the <strong>Minimum Resolution</strong> field beside it.</figcaption>
+    </figure>
+
+    <figure class="guide-figure">
+      <img src="synchweb-samples-udc-filled.png" alt="The Unattended (UDC) tab with row 1 filled in: experiment kind native, screening method Better Than, minimum resolution 4; row 2 set to ligand with screening method None" width="1500" height="177">
+      <figcaption>A configured puck: position 1 is a native experiment, to be collected only if it screens better than 4 &Aring;; position 2 is a ligand experiment with no screening step.</figcaption>
+    </figure>
+  </div>
 </div>
 
 <h3>Cloning and bulk entry</h3>

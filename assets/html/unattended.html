@@ -1,0 +1,90 @@
+<!--#include virtual="header.html" -->
+
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Automation</p>
+  <h1>Unattended data collection</h1>
+  <p class="doc-lead">Queue a puck for Auto Collect in SynchWeb and the beamline works through it on its own &mdash; mounting, centring, characterising and collecting a full dataset on each sample in turn. You do not have to be at the beamline, or awake, for any of it. Available on <strong>21-ID-D</strong> and <strong>21-ID-F</strong>.</p>
+
+  <section class="doc-section">
+    <h2>What it does on each sample</h2>
+    <ol class="steps">
+      <li data-n="01">Mounts the sample from the UniPuck with the robot</li>
+      <li data-n="02">Centres the loop optically, and turns it face-on</li>
+      <li data-n="03">Draws a grid over the loop and collects it as a mesh scan</li>
+      <li data-n="04">Scores every cell to find the crystal, and moves it into the beam</li>
+      <li data-n="05">Chooses the collimator that matches what it found</li>
+      <li data-n="06">Characterises the diffraction on four reference images, 90&deg; apart</li>
+      <li data-n="07">Collects the dataset on the strategy that comes back, then moves on</li>
+    </ol>
+    <p>On a crystal long enough to sweep along, the dataset is collected <a href="helical.html">helically</a> rather than at a single point, so the dose is spread over fresh material instead of burning one spot.</p>
+    <p>Step 05 is the one worth dwelling on. Changing the collimator at LS-CAT needs no beam realignment, so the beam size is a parameter the automation can simply set, sample by sample, from the diffraction it has just measured &mdash; a 5 &micro;m aperture on a small crystal, 50 &micro;m on a large one, without anyone touching the optics. A puck of mixed crystal sizes does not have to be collected at one compromise beam size.</p>
+
+    <p>Everything is recorded in SynchWeb as it happens, and each dataset is processed automatically by <a href="dataProcessing.html">fast_dp, xia2/XDS and autoPROC</a> as it completes. You can follow the run from a browser on any device, including <a href="mobileAccess.html">a phone</a>, without taking control of the beamline.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Where it earns its place</h2>
+    <div class="option-grid">
+      <div class="option">
+        <strong>Screening large sample sets</strong>
+        <span>When you have more crystals than you have attention &mdash; a construct series, a ligand series, a crystallisation screen &mdash; and the question is which ones are worth a careful dataset.</span>
+      </div>
+      <div class="option">
+        <strong>Beamtime you cannot attend</strong>
+        <span>A shift in the middle of the night, a schedule that clashes with teaching, or a group too far away to travel. The samples still get collected.</span>
+      </div>
+      <div class="option">
+        <strong>Mixed crystal sizes in one puck</strong>
+        <span>Because the collimator changes without realignment, each sample is collected at a beam size chosen from its own diffraction rather than at one setting picked for the whole puck.</span>
+      </div>
+      <div class="option">
+        <strong>Consistency across a series</strong>
+        <span>Every sample gets the same treatment, which matters when you intend to compare datasets rather than pick the best one.</span>
+      </div>
+      <div class="option">
+        <strong>Making the most of a shift</strong>
+        <span>Run the routine part of your puck unattended and spend your own time on the crystals that need judgement.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <h2>Setting it up</h2>
+    <p>Unattended collection is driven entirely from the sample metadata you enter before you ship, so the work happens at your desk rather than at the beamline.</p>
+    <ol class="numbered">
+      <li>Register your proteins and samples in SynchWeb as usual &mdash; see the <a href="registeringSamples.html">sample registration guide</a>.</li>
+      <li>Fill in the <strong>Unattended</strong> tab on the sample table for the positions you want collected automatically. These are the per-sample parameters the beamline will use.</li>
+      <li>On the shipment itself, set a <strong>Safety Level</strong> and set <strong>Scheduling</strong> to &ldquo;I am sending pucks for Unattended Data Collection&rdquo;. Both are on the shipment page in <a href="createShipment.html">SynchWeb</a>.</li>
+      <li>Tick <strong>Queue For UDC</strong> on each container you want collected automatically. Until the two settings above are in place this is greyed out, with a note saying the shipment safety level is not set.</li>
+      <li>When your pucks are in the dewar, start the run from MXCuBE3: select the samples you want in the sample list, choose <strong>Auto collect</strong>, click <strong>Add to queue</strong>, make sure <strong>Mount next sample</strong> is ticked, and start the queue.</li>
+    </ol>
+    <p class="alert"><strong>Tick "Mount next sample".</strong> Without it the queue stops after the first sample instead of working through the puck.</p>
+    <p>If no strategy comes back within 90 seconds, the beamline collects the diffraction plan you set for that sample in ISPyB. If there is no plan, it collects a default 360&deg; sweep in 0.2&deg; frames and records in ISPyB that the default was used &mdash; so setting a plan per sample is worth the few minutes it takes.</p>
+
+    <figure class="shot">
+      <img src="synchweb-shipment-udc.png" alt="A SynchWeb shipment page with the Safety Level row and the Scheduling row highlighted in red; Safety Level is set to Green and Scheduling to I am sending pucks for Unattended Data Collection" width="1500" height="884">
+      <figcaption>The two settings on the shipment that unlock unattended collection: <strong>Safety Level</strong>, and <strong>Scheduling</strong> set to &ldquo;I am sending pucks for Unattended Data Collection&rdquo;. Without both, the container cannot be queued.</figcaption>
+    </figure>
+    <p class="alert"><strong>Worth knowing:</strong> the quality of an unattended run is decided by the sample metadata. A position with no useful parameters is a position the beamline has to guess at.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>When a sample fails</h2>
+    <p>A sample that will not mount, will not centre or does not diffract <strong>does not stop the
+    run</strong>. The beamline notes what happened in SynchWeb and moves on to the next position. You
+    lose that sample, not the shift.</p>
+    <p>That is the whole reason unattended collection is worth queuing a full puck for: one bad pin at
+    two in the morning costs you one pin. Check SynchWeb afterwards and the failures are recorded
+    alongside the successes, so you can see which positions need another look.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>It does not replace you</h2>
+    <p>Unattended collection is very good at doing the same sensible thing many times. It is not a substitute for a crystallographer on a difficult crystal &mdash; the cases where you want to look at the first images and change your mind are exactly the cases to collect yourself, or to collect <a href="login.html">remotely</a> with the beamline under your control.</p>
+    <p>The honest way to use it is as triage: let it work through the puck, read the automatic processing in SynchWeb, and then spend your own beamtime on whatever it found.</p>
+  </section>
+
+  <p class="doc-updated">Not sure whether your project suits unattended collection? Email <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a> and we will tell you honestly.</p>
+</article>
+
+<!--#include virtual="trailer.html" -->

@@ -39,14 +39,8 @@
 <ul>
   <li>Fast_DP</li>
   <li>Xia2 (3dii)</li>
-  <li>Xia2 (DIALS)</li>
-  <li>Xia2 (Multiplex)</li>
   <li>autoPROC / autoPROC &amp; STARANISO</li>
 </ul>
-<p class="tbd">
-  Confirm with LS-CAT staff which of these pipelines are currently enabled on your local ISPyB
-  instance &mdash; the set deployed at LS-CAT may differ from this list.
-</p>
 <p>
   A gear icon shows while a pipeline is running. Once finished, the results bar expands into a panel
   with a tab per pipeline, showing resolution range, spacegroup, signal-to-noise (&lt;I/&sigma;(I)&gt;),
@@ -63,7 +57,7 @@
 
 <h3>Phenix xtriage</h3>
 <p>
-  <code>phenix.xtriage</code> runs automatically on autoprocessed results and flags potential problems
+  <code>phenix.xtriage</code> runs on <strong>every processed dataset</strong> and flags potential problems
   with green (ok), yellow (alert), and red (serious warning) messages &mdash; useful for spotting
   issues that might be fixed by adjusting your collection strategy or reprocessing with different
   settings. Find the xtriage log through <strong>Logs &amp; Files</strong> for that dataset. See the
@@ -94,7 +88,7 @@
 <p>
   From an autoprocessing pipeline's overview, the <strong>Plots</strong> button compares resolution
   against metrics like CC&frac12; or number of observations. You can plot multiple runs against each
-  other &mdash; different crystals, different sweeps, different pipelines (e.g. DIALS vs. xia2) &mdash;
+  other &mdash; different crystals, different sweeps, different pipelines (Fast_DP against autoPROC, say) &mdash;
   and add a second parameter on its own scale for direct comparison.
 </p>
 
@@ -115,36 +109,21 @@
 
 <h3>Downstream processing</h3>
 <p>
-  Downstream processing picks up after autoprocessing hands off a scaled, merged MTZ file, and covers
-  phasing and initial model building. It needs a bit more from you first: a protein sequence,
-  anomalous scatterer information (if relevant), and/or a PDB file on the protein record.
+  LS-CAT runs <strong>DIMPLE</strong> on your data: a quick refinement and difference-density check
+  against a model you supply. Attach a PDB file to the protein record in SynchWeb before your
+  collection and DIMPLE picks it up automatically once autoprocessing hands off a scaled, merged MTZ.
 </p>
-<div class="info-grid">
-  <div class="info-card"><h4>DIMPLE</h4><p>Quick refinement and difference-density check against a supplied model.</p></div>
-  <div class="info-card"><h4>Fast EP</h4><p>Experimental phasing for anomalous scatterers.</p></div>
-  <div class="info-card"><h4>MrBUMP</h4><p>Automated molecular replacement from sequence or model.</p></div>
-  <div class="info-card"><h4>autoSHARP / Crank2</h4><p>Experimental phasing (SAD/MAD/MIRAS/SIRAS) and automatic structure determination.</p></div>
-  <div class="info-card"><h4>phenix.autobuild</h4><p>Automated model building into density.</p></div>
+<p>
+  Results appear as expandable tabs per dataset with refinement graphs and an interactive map and
+  model viewer (UglyMol), so you can see straight away whether your ligand is there.
+</p>
+<div class="callout">
+  <p>
+    Experimental phasing, molecular replacement and automated model building are not run here. If your
+    project needs them, collect at LS-CAT and run them at home, or talk to us about what the data need
+    to look like &mdash; <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a>.
+  </p>
 </div>
-<p>
-  Results appear as expandable tabs per dataset with refinement graphs, heavy-atom site tables, and an
-  interactive map/model viewer (UglyMol). BigEP is a convenience wrapper that kicks off autoSHARP,
-  phenix.autobuild, and Crank2 together.
-</p>
-
-<h3>AlphaFold-assisted processing</h3>
-<p class="tbd">
-  Confirm with LS-CAT staff whether AlphaFold-assisted model generation is enabled on your local ISPyB
-  instance before pointing users to this section.
-</p>
-<p>
-  Where enabled: upload a single-chain protein sequence to ISPyB, ideally before you ship, to trigger
-  AlphaFold model generation. The resulting ranked PDB models feed into DIMPLE and MrBUMP after data
-  collection alongside any homology or user-supplied models. You can also upload your own predicted or
-  experimental models (AlphaFold/EBI, RoseTTAFold, existing PDB entries) for use in molecular
-  replacement. If you use AlphaFold results, remember to cite Jumper <em>et al.</em> (2021,
-  <em>Nature</em>), the source database, and the autoprocessing/downstream tools you used.
-</p>
 
 <h3>Reprocessing data</h3>
 <p>
@@ -155,7 +134,7 @@
 </p>
 <ol class="step-list">
   <li>Click the gear icon on a dataset to open reprocessing options.</li>
-  <li>Choose a pipeline (XDS 3dii or DIALS via xia2, Fast_DP, autoPROC).</li>
+  <li>Choose a pipeline &mdash; Fast_DP, xia2 (3dii) or autoPROC.</li>
   <li>Set a high-resolution cutoff, spacegroup, and cell parameters if needed.</li>
   <li>
     Pick an image range &mdash; by start/end fields or interactively on the spot-analysis view &mdash;
@@ -164,9 +143,13 @@
   <li>Click <strong>Integrate</strong> to submit the job to the cluster.</li>
 </ol>
 <p>
-  Results show up as an additional tab alongside the original autoprocessing. For multiple sweeps or
-  crystals of the same protein, the multi-xia2 pipeline can process them together; results are
-  available both through the reprocessing tab and on disk.
+  Results show up as an additional tab alongside the original autoprocessing, and are written to disk
+  beside it.
+</p>
+<p style="margin-top:24px">
+  Processing the data yourself with HKL2000, HKL3000 or XDS? The site files and
+  <code>XDS.INP</code> templates are on
+  <a href="ownProcessing.html">Processing your own data</a>.
 </p>
 <div class="guide-pager"><a href="viewingData.html"><span class="dir">&larr; Previous</span>Viewing Your Data</a><a href="mobileAccess.html" class="next"><span class="dir">Next &rarr;</span>Mobile Access</a></div>
 

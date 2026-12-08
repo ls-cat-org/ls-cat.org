@@ -1,122 +1,54 @@
-<header>
-    <div class="header-content">
-        <!--#include virtual="header.html" -->
-    </div>
-</header>
+<!--#include virtual="header.html" -->
 
-<style>
-  :root {
-    --ls-blue: #00539b;
-    --highlight-gold: #fff9db;
-    --status-bg: #e7f5ff;
-    --status-border: #339af0;
-    --text-dark: #2d3436;
-    --card-bg: #ffffff;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  }
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Sample preparation</p>
+  <h1>Robot supplies</h1>
+  <p class="doc-lead">The sample changers on all LS-CAT stations use <strong>UniPucks</strong>. Ship every sample in a UniPuck, on an 18&nbsp;mm pin in a <a href="pinsCapsVials.html">compatible cap</a>.</p>
 
-  .page-container {
-    max-width: 1024px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
-    color: var(--text-dark);
-  }
-
-  /* ATTENTION BANNER */
-  .status-banner {
-    background-color: var(--status-bg);
-    border-left: 5px solid var(--status-border);
-    padding: 1.25rem;
-    border-radius: 8px;
-    margin-bottom: 2.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .status-banner p {
-    margin: 0;
-    font-weight: 500;
-    color: #004085;
-    font-size: 1.1rem;
-  }
-
-  .status-banner strong {
-    color: #d9480f; /* High contrast for EMBL */
-    text-decoration: underline;
-  }
-
-  /* Rest of the styles */
-  .page-container h2 { font-size: 2.25rem; color: var(--ls-blue); margin-bottom: 1rem; }
-  .section-title { margin-top: 3rem; font-size: 1.5rem; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
-  
-  .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
-  .kit-card { background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e2e8f0; }
-  .image-container { background: #f8f9fa; padding: 1rem; height: 300px; display: flex; align-items: center; justify-content: center; }
-  .image-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .card-content { padding: 1.5rem; }
-  .card-content h4 { margin-top: 0; color: var(--ls-blue); }
-
-  @media (max-width: 600px) { .kit-grid { grid-template-columns: 1fr; } }
-  
-  header, footer {
-    display: flex;
-    justify-content: center; /* Centers the content block */
-    width: 100%;
-    }
-
-    .header-content, .footer-content {
-    width: 100%;
-    max-width: 1100px; /* Matches your .ls-container width */
-    padding: 0 15px;
-    }
-</style>
-
-<main class="page-container">
-  <h2>Robot Supplies</h2>
-
-  <!-- High Attention Banner -->
-  <div class="status-banner">
-    <span style="font-size: 1.5rem;">&#x1F916;</span>
-    <p>Current Operating Status: LS-CAT Robots are currently utilizing <strong>Uni-Pucks</strong>.</p>
-  </div>
-
-  <p>Be sure to look at the <a href="crystalMounts.html">crystal mounting</a> page for some tips on packing your shipping dewar.</p>
-
-  <section>
-    <h3 class="section-title">Universal Puck (Uni-Puck) Sample Mounting System</h3>
-    <p>The Universal V1-Puck (Unipuck) is a sample pin storage and shipping container for use with automated sample mounting systems worldwide—including ALS, APS, Diamond, ESRF, NSLS-II, SLS, and SSRL.</p>
-    <p>Compatible with the CX100 and CXR100 dry shippers. For groups just starting, we recommend purchasing a <strong>starter kit</strong> with customized ID-numbering and a 2D barcode.</p>
+  <section class="doc-section">
+    <h2>Universal Puck (UniPuck)</h2>
+    <p>The Universal V1-Puck (UniPuck) is the standard pin storage and shipping container for automated sample mounting at synchrotrons worldwide, including ALS, APS, Diamond, ESRF, NSLS-II, SLS and SSRL. Each puck holds 16 pins, and UniPucks fit the CX100 and CXR100 dry shippers.</p>
+    <p>For groups just starting out, we recommend a <strong>starter kit</strong>, ordered with custom ID numbering and a 2D barcode on each puck.</p>
   </section>
 
-  <div class="kit-grid">
-    <article class="kit-card">
-      <div class="image-container">
-        <img src="UPSK-1-1.jpeg" alt="Universal Puck Starter Kit">
+  <section class="doc-section">
+    <div class="kit-grid">
+      <div class="kit">
+        <div class="kit-img"><img src="UPSK-1-1.jpeg" alt="UniPuck starter kit with pucks, shipping cane, loading dewar and tools"></div>
+        <div class="kit-body">
+          <h3>Starter kits</h3>
+          <ul>
+            <li><strong>Molecular Dimensions</strong> Uni-Puck Starter Kit, catalog no. MD7-600</li>
+            <li><strong>MiTeGen</strong> Universal Puck (Uni-Puck) Starter Kit</li>
+          </ul>
+          <p class="kit-note">Kits include pucks, a shipping cane, a puck loading dewar and handling tools. Check contents with the supplier when ordering.</p>
+        </div>
       </div>
-      <div class="card-content">
-        <h4>Starter Kit Options</h4>
-        <p>Molecular Dimensions: <a href="https://www.moleculardimensions.com">MD7-600</a></p>
-        <p>Mitegen: <a href="https://www.mitegen.com">Starter Kits</a></p>
+      <div class="kit">
+        <div class="kit-img"><img src="Barcoded-Unipuck-600x600.jpeg" alt="UniPuck with a 2D barcode on its base"></div>
+        <div class="kit-body">
+          <h3>Custom ID numbers and 2D barcodes</h3>
+          <p>Ask for custom numbering and a 2D barcode when you order. We scan each puck's barcode when your dewar is loaded at the beamline, so enter the same puck names and barcodes when you <a href="createShipment.html">register your shipment in SynchWeb</a>.</p>
+        </div>
       </div>
-    </article>
-
-    <article class="kit-card">
-      <div class="image-container">
-        <img src="Barcoded-Unipuck-600x600.jpeg" alt="Barcoded Unipuck">
-      </div>
-      <div class="card-content">
-        <h4>Customized ID & 2D Barcode</h4>
-        <p>Request customized numbering and barcodes during the specification process to ensure compatibility with automated tracking.</p>
-      </div>
-    </article>
-  </div>
-</main>
-
-<footer>
-    <div class="footer-content">
-        <!--#include virtual="trailer.html" -->
     </div>
-</footer>
+  </section>
+
+  <section class="doc-section">
+    <h2>Where to buy</h2>
+    <p>Search the supplier's site for the product name or catalog number above.</p>
+    <ul class="supplier-list">
+      <li><a href="https://www.moleculardimensions.com">Molecular Dimensions</a></li>
+      <li><a href="https://www.mitegen.com">MiTeGen</a></li>
+    </ul>
+  </section>
+
+  <section class="doc-section">
+    <h2>Shipping</h2>
+    <p>See <a href="shipping.html">shipping</a> for how to pack and send your dewar to LS-CAT.</p>
+  </section>
+
+  <p class="doc-updated">Not sure your pucks or caps will work? Email <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a> before you ship.</p>
+</article>
+
+<!--#include virtual="trailer.html" -->

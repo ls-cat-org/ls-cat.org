@@ -1,242 +1,69 @@
-<header>
-    <div class="header-content">
-        <!--#include virtual="header.html" -->
+<!--#include virtual="header.html" -->
+
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Sample preparation</p>
+  <h1>Pins and caps</h1>
+  <p class="doc-lead">The robotic sample changers at every LS-CAT station mount samples magnetically from UniPucks. Using the right pin length and a compatible cap is what keeps your crystals in the beam and the robot running.</p>
+
+  <section class="doc-section">
+    <h2>Pins</h2>
+    <div class="doc-split">
+      <div>
+        <p>LS-CAT supports <strong>18 mm pins</strong> for both robotic and manual mounting. This gives a distance of <strong>22 mm</strong> from the bottom of the cap to the sample.</p>
+        <p class="alert"><strong>Important:</strong> if a pin is too long or too short, your sample cannot be placed in the cryostream or the X-ray beam.</p>
+      </div>
+      <figure class="doc-figure">
+        <img src="Pin_Length.png" alt="Diagram of a cap and pin: 22 mm from the bottom of the cap to the sample" width="256" height="219">
+      </figure>
     </div>
-</header>
+  </section>
 
-<style>
-    :root {
-        --ls-blue: #003366;
-        --ls-accent: #e62117;
-        --bg-gray: #f8f9fa;
-        --border-color: #dee2e6;
-        --ls-success: #28a745;
-        --ls-warning: #ffc107;
-    }
+  <section class="doc-section">
+    <h2>Caps</h2>
+    <p>These are the caps we have tested with LS-CAT's sample changers. Caps marked <em>not compatible</em> can't be mounted by the robot.</p>
 
-    .ls-container {
-        max-width: 1024px;
-        margin: 20px auto;
-        padding: 0 15px;
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        color: #333;
-        line-height: 1.6;
-        text-align: left; /* Ensures global left alignment */
-    }
+    <h3 class="verdict verdict-good">Compatible with the sample changer</h3>
+    <ul class="cap-grid">
+      <li class="cap"><img src="IMG_2752.jpg" alt="" width="64" height="97"><span><strong>Hampton CrystalCap HT</strong> (SPINE standard), <strong>Molecular Dimensions MD7-401</strong>, <strong>MiTeGen B5 / B5-R</strong></span></li>
+      <li class="cap"><img src="IMG_2767.jpg" alt="" width="63" height="97"><span><strong>Hampton Magnetic ALS</strong></span></li>
+      <li class="cap"><img src="IMG_2505.jpg" alt="" width="62" height="104"><span><strong>Hampton Copper ALS HT</strong></span></li>
+    </ul>
 
-    /* Section Headers */
-    .section-title {
-        color: var(--ls-blue);
-        border-bottom: 3px solid var(--ls-blue);
-        padding-bottom: 8px;
-        margin: 40px 0 20px 0;
-        text-align: left; /* Explicitly left-aligned */
-        display: block;
-        width: 100%;
-    }
+    <h3 class="verdict verdict-bad">Not compatible: manual mounting only</h3>
+    <ul class="cap-grid">
+      <li class="cap"><span class="cap-pics"><img src="IMG_2508.jpg" alt="" width="64" height="104"><img src="IMG_2776.jpg" alt="" width="63" height="113"></span><span><strong>Hampton Copper HT / Magnetic</strong></span></li>
+      <li class="cap"><img src="IMG_2769.jpg" alt="" width="63" height="102"><span><strong>Plastic screw caps</strong>: no robot support, and a real risk of losing the sample</span></li>
+    </ul>
+  </section>
 
-    /* Pin Section Layout */
-    .pin-grid {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 30px;
-        align-items: start; /* Align text to top of image */
-        background: white;
-        border: 1px solid var(--border-color);
-        padding: 25px;
-        border-radius: 8px;
-        text-align: left;
-    }
-	
-	/* Ensure sub-headings are also left-aligned */
-	.pin-grid h3 {
-        margin-top: 0;
-        text-align: left;
-        color: var(--ls-blue);
-    }
 
-    /* Status Table Styling */
-    .status-section {
-        background: white;
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        overflow-x: auto;
-        margin-top: 20px;
-    }
+  <section class="doc-section">
+    <h2>Mounting tips</h2>
+    <ul class="tips">
+      <li><strong>Match the loop to the crystal.</strong> Extra mother liquor around the crystal raises the background and weakens high-resolution data, and a well-fitted loop makes the crystal easier to see and centre.</li>
+      <li><strong>Keep loops sorted by size</strong> so small crystals don't end up in large loops.</li>
+      <li><strong>Use 18&nbsp;mm pins</strong> so the crystal sits in the beam and the cryostream.</li>
+    </ul>
+    <p class="further">Further reading: J. W. Pflugrath (2015), <a target="_blank" rel="noopener" href="https://doi.org/10.1107/S2053230X15008304"><em>Practical macromolecular cryocrystallography</em></a>, Acta Cryst. F71, 622–642.</p>
+  </section>
 
-    .status-table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 800px;
-    }
+  <section class="doc-section">
+    <h2>Pucks and shipping</h2>
+    <p>Samples go to the beamline in <strong>UniPucks</strong>. See <a href="robotSupplies.html">robot supplies</a> for pucks and tools, and <a href="shipping.html">shipping</a> for packing your dewar.</p>
+    <p class="alert"><strong>Still using EMBL baskets?</strong> Send them. If your lab is still transitioning to UniPucks, LS-CAT staff will transfer your samples into UniPucks here before they go on the beamline. Mention it when you arrange your shipment so we can plan for the transfer.</p>
+  </section>
 
-    .status-table th {
-        padding: 15px;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
+  <section class="doc-section">
+    <h2>Where to buy</h2>
+    <p>Search the supplier's site for the product name or catalog number above.</p>
+    <ul class="supplier-list">
+      <li><a href="https://hamptonresearch.com">Hampton Research</a></li>
+      <li><a href="https://www.moleculardimensions.com">Molecular Dimensions</a></li>
+      <li><a href="https://www.mitegen.com">MiTeGen</a></li>
+    </ul>
+  </section>
 
-    .status-table td {
-        padding: 15px;
-        border-top: 1px solid var(--border-color);
-        vertical-align: top;
-    }
+  <p class="doc-updated">Questions about a cap not listed here? Email <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a> before you ship.</p>
+</article>
 
-    /* Color Coding */
-    .col-good { background-color: #e6ffed; color: #22863a; border-bottom: 4px solid #22863a; }
-    .col-warn { background-color: #fff9db; color: #856404; border-bottom: 4px solid #f1c40f; }
-    .col-bad { background-color: #fff3f3; color: var(--ls-accent); border-bottom: 4px solid var(--ls-accent); }
-
-    .img-container img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 4px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .product-link {
-        display: block;
-        color: var(--ls-blue);
-        font-weight: bold;
-        text-decoration: none;
-        margin-bottom: 5px;
-    }
-
-    .product-link:hover { text-decoration: underline; }
-
-    .info-box {
-        background: var(--bg-gray);
-        border-left: 5px solid var(--ls-blue);
-        padding: 1.5rem;
-        margin: 20px 0;
-        border-radius: 0 4px 4px 0;
-    }
-
-    @media (max-width: 800px) {
-        .pin-grid { grid-template-columns: 1fr; }
-    }
-</style>
-
-<div class="ls-container">
-    <!-- Main Header now explicitly left-aligned -->
-    <h2 class="section-title">Pins, Caps, and Vials for LS-CAT</h2>
-    
-    <div class="pin-grid">
-        <div>
-            <h3>Pins</h3>
-            <p>LS-CAT supports <strong>18mm pins</strong> for both robotic and manual mounting. This results in a distance of <strong>22mm</strong> from the bottom of the base to the sample.</p>
-            <p style="color: var(--ls-accent); font-weight: bold;">
-                Critical: If pins are too long or short, your sample cannot be positioned in the cryostream or the X-ray beam.
-            </p>
-        </div>
-        <div class="img-container">
-            <img src="Pin_Length.png" alt="Pin Length Diagram">
-        </div>
-    </div>
-
-    <!-- Caps Section -->
-    <h3 class="section-title">Caps & Robotic Compatibility</h3>
-    <div class="status-section">
-        <table class="status-table">
-            <thead>
-                <tr>
-                    <th class="col-good">Good</th>
-                    <th class="col-warn">SPINE Gripper Issues</th>
-                    <th class="col-warn">SPINE Gripper Issues</th>
-                    <th class="col-bad">Bad</th>
-                    <th class="col-bad">Bad Always</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><div class="img-container"><img src="IMG_2752.jpg"></div></td>
-                    <td><div class="img-container"><img src="IMG_2767.jpg"></div></td>
-                    <td><div class="img-container"><img src="IMG_2505.jpg"></div></td>
-                    <td><div class="img-container"><img src="IMG_2508.jpg"><img src="IMG_2776.jpg" style="margin-top:5px"></div></td>
-                    <td><div class="img-container"><img src="IMG_2769.jpg"></div></td>
-                </tr>
-                <tr>
-                    <td>
-                        <a class="product-link" href="https://hamptonresearch.com">Hampton CrystalCap HT (SPINE)</a>
-                        <a class="product-link" href="https://www.moleculardimensions.com">MD MD7-401</a>
-                        <a class="product-link" href="https://www.mitegen.com">Mitegen B5 / B5-R</a>
-                    </td>
-                    <td>
-                        <a class="product-link" href="https://hamptonresearch.com">Hampton Magnetic ALS</a>
-                        <small>Batch-dependent dismount failures.</small>
-                    </td>
-                    <td>
-                        <a class="product-link" href="https://hamptonresearch.com">Hampton Copper ALS HT</a>
-                        <small>Batch-dependent dismount failures.</small>
-                    </td>
-                    <td>
-                        <strong>Hampton Copper HT / Magnetic</strong>
-                        <p><small>Manual only. Always crashes cryotong gripper.</small></p>
-                    </td>
-                    <td>
-                        <strong>Plastic Screw Caps</strong>
-                        <p><small>Zero robot support. Significant risk of sample loss.</small></p>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div class="info-box">
-        <p><strong>Container Rules:</strong> "GOOD" caps work in both SPINE Baskets and ACTOR Magazines. Note that Vials are <strong>required</strong> in SPINE Baskets and <strong>forbidden</strong> in ACTOR Magazines.</p>
-    </div>
-
-    <!-- Magnetic Note -->
-    <div class="pin-grid" style="margin-top:20px;">
-        <div class="img-container">
-            <img src="goodBadCaps.png" alt="Cap Comparison">
-        </div>
-        <div>
-            <h3>Magnetism & Maintenance</h3>
-            <p>We rely on magnetic properties for mounting. Caps with weak or reversed magnetism will cause samples to fall during transfer.</p>
-            <p><strong>Pro Tip:</strong> Always remove rusty or damaged caps from service immediately to prevent robot failures.</p>
-        </div>
-    </div>
-
-    <!-- Vials Section -->
-    <h3 class="section-title">Vials (SPINE Robotic Changer)</h3>
-    <div class="status-section">
-        <table class="status-table">
-            <thead>
-                <tr>
-                    <th class="col-good">Good</th>
-                    <th class="col-bad">Bad (Inconsistent)</th>
-                    <th class="col-bad">Bad (Non-SPINE)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td align="center"><div class="img-container" style="max-width:200px;"><img src="IMG_2764.jpg"></div></td>
-                    <td align="center"><div class="img-container" style="max-width:200px;"><img src="IMG_2765.jpg"></div></td>
-                    <td align="center"><div class="img-container" style="max-width:200px;"><img src="IMG_2766.jpg"></div></td>
-                </tr>
-                <tr>
-                    <td>
-                        <a class="product-link" href="https://www.moleculardimensions.com">MD Magnetic Vials (MD7-402)</a>
-                        <p><small>Mitegen SPINE vials are also currently supported.</small></p>
-                    </td>
-                    <td>
-                        <strong>Hampton SPINE Vials</strong>
-                        <p><small>Size is too inconsistent for automation.</small></p>
-                    </td>
-                    <td>
-                        <strong>Standard Vials</strong>
-                        <p><small>Lack necessary metal components.</small></p>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<footer>
-    <div class="footer-content">
-        <!--#include virtual="trailer.html" -->
-    </div>
-</footer>
+<!--#include virtual="trailer.html" -->

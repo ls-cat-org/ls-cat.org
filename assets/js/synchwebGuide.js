@@ -131,3 +131,65 @@
         });
     });
 })();
+
+
+/* Tabbed figure groups. Without JS every panel stays visible, so the page
+   still reads top to bottom. */
+(function () {
+  function initFigTabs() {
+    document.querySelectorAll("[data-figtabs]").forEach(function (group) {
+      var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(group.querySelectorAll(".figtabs-panel"));
+      if (!tabs.length || tabs.length !== panels.length) return;
+
+      // Cards elsewhere on the page can drive this group: data-figtab="<panel id>"
+      var cards = panels.map(function (panel) {
+        return document.querySelector('[data-figtab="' + panel.id + '"]');
+      });
+
+      function select(i, scroll) {
+        tabs.forEach(function (tab, n) {
+          tab.setAttribute("aria-selected", n === i ? "true" : "false");
+          tab.tabIndex = n === i ? 0 : -1;
+          panels[n].hidden = n !== i;
+          if (cards[n]) {
+            cards[n].classList.toggle("is-active", n === i);
+            cards[n].setAttribute("aria-pressed", n === i ? "true" : "false");
+          }
+        });
+        if (scroll) {
+          group.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      cards.forEach(function (card, i) {
+        if (!card) return;
+        card.addEventListener("click", function (e) {
+          // let real links inside the card behave as links
+          if (e.target.closest("a")) return;
+          select(i, true);
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          if (e.target.closest("a")) return;
+          e.preventDefault();
+          select(i, true);
+        });
+      });
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { select(i); });
+        tab.addEventListener("keydown", function (e) {
+          var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          var n = (i + d + tabs.length) % tabs.length;
+          select(n); tabs[n].focus();
+        });
+      });
+      select(0);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFigTabs);
+  } else { initFigTabs(); }
+})();

@@ -1,0 +1,57 @@
+<!--#include virtual="header.html" -->
+
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Data processing</p>
+  <h1>Processing your own data</h1>
+  <p class="doc-lead">Every dataset collected at LS-CAT is <a href="dataProcessing.html">processed automatically</a> and reported in SynchWeb. If you would rather index and scale the data yourself, you need a description of the detector and geometry for the program you use. Those files live here.</p>
+
+  <section class="doc-section">
+    <h2>Which file you need</h2>
+    <p>Only two programs need a file from us. <strong>HKL2000 and HKL3000</strong> read a site file describing the detector and goniostat. <strong>XDS</strong> reads an <code>XDS.INP</code>. If you process with DIALS, autoPROC or anything else that reads the HDF5 master file directly, you need nothing from this page.</p>
+    <table class="filetable">
+      <thead>
+        <tr><th>Station</th><th>Detector</th><th>HKL2000 / HKL3000</th><th>XDS</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>21-ID-D</strong></td>
+          <td>DECTRIS EIGER2 X 16M</td>
+          <td><a href="https://docs.google.com/document/d/1tKCTP4bXOpMRxrN53ijDHMQOLgqnJVmy4wiNyvg3WAA/pub">Site file</a></td>
+          <td><a href="https://docs.google.com/document/d/18zsrZVOTIXKai2VPmES3fMDkth_RsJvzcat4weHCdI8/pub">XDS.INP</a></td>
+        </tr>
+        <tr>
+          <td><strong>21-ID-F</strong></td>
+          <td>DECTRIS EIGER 9M</td>
+          <td><a href="https://docs.google.com/document/d/1PnyOeimT_U7khsVIbE3vRSyZWaEPMnl0OooY6Dyhw6Y/edit?usp=sharing">Site file</a></td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td><strong>21-ID-G</strong></td>
+          <td>DECTRIS PILATUS3 X 6M</td>
+          <td><a href="https://docs.google.com/document/d/1OF19MDmNKQZtn1Hcgw7SwcsBBRxRtWk7HEQXczJH4r8/edit?usp=sharing">Site file</a></td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td colspan="2">Any station</td>
+          <td>&mdash;</td>
+          <td><a href="https://docs.google.com/document/d/1in4cWSzhZ-YPmhUlvY04a2AiPZkg-d3Nl402_BSjhAg/edit?usp=sharing">Master XDS.INP template</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="alert"><strong>Always fetch the current file.</strong> These are maintained by LS-CAT staff and change when the beamline changes &mdash; a detector swap, a new distance calibration, a geometry change. A copy saved from a previous visit may describe a beamline that no longer exists.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Processing procedures</h2>
+    <p>Site-specific notes on running HKL and XDS against LS-CAT data, maintained alongside the files above.</p>
+    <ul class="tips">
+      <li><a href="https://docs.google.com/document/d/1OhkBlLak9D_ZOB7RvLbqrcMfVgkmmV5aTNxZ4zwTSAQ/edit?usp=sharing">Processing procedures</a></li>
+      <li><a href="https://docs.google.com/document/d/1OrrKCY2Tw2cq5C9wSiGuKbh49mi0iJT_NCqmakaFOmw/edit?usp=sharing">Current software status notes</a></li>
+    </ul>
+    <p>Publishing with HKL? See the <a href="hkl.html">HKL acknowledgment</a> we are asked to pass on.</p>
+  </section>
+
+  <p class="doc-updated">If a file looks wrong for the data you have, tell us before you spend a day on it &mdash; <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a>.</p>
+</article>
+
+<!--#include virtual="trailer.html" -->

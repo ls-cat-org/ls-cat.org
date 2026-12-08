@@ -1,3 +1,7 @@
 
 .DS_Store
 preview_server.py
+_review_build/
+_to_delete/
+.commit-msg.txt
+OPEN_ITEMS.md

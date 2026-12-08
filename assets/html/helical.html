@@ -1,0 +1,48 @@
+<!--#include virtual="header.html" -->
+
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Collecting</p>
+  <h1>Helical collection</h1>
+  <p class="doc-lead">When a crystal is longer than the beam, sweeping along a line through it spreads the dose over fresh material instead of burning one spot. Available on <strong>21-ID-D</strong> and <strong>21-ID-F</strong>, under <a href="unattended.html">Auto collect</a> or set up by hand. Find the crystal first with <a href="xrayCentring.html">X-ray centring</a>.</p>
+
+  <section class="doc-section">
+    <h2>Why collect helically</h2>
+    <p>When a crystal is longer than the beam, collecting at one point spends the whole dose on one spot and the diffraction fades as it burns. A helical collection sweeps along a line through the crystal instead, so each image falls on fresh material.</p>
+    <p>That buys you dose: more photons can go into the same dataset before radiation damage sets the limit, which is often the difference between a usable map and a marginal one. It suits long, thin crystals and room-temperature work especially.</p>
+    <p>The <a href="xrayCentring.html">X-ray centring</a> grid is what makes the choice possible: it already shows how far the crystal extends along the rotation axis and how uniform it is. Running unattended, LS-CAT decides from that grid &mdash; a uniform stretch of crystal at least three beam heights long along the rotation axis gets a helical collection, anything less gets a single point. By hand, you choose.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Setting up a helical scan by hand</h2>
+    <ol class="numbered">
+      <li><strong>Get the crystal in view.</strong> Mount the sample, open the sample view, and set the zoom to LEVEL3, LEVEL4 or LEVEL5 with the <strong>Zoom</strong> button so both ends of the crystal are visible and large.</li>
+      <li><strong>Set the aperture</strong> you will collect with &mdash; usually 30 or 50&nbsp;&micro;m. The pink circle around the beam cross shows the beam size, which is what lets you judge "half a beam in from the end".</li>
+      <li>
+        <strong>Centre the start point with 3-click centring.</strong>
+        <ol class="sub">
+          <li>Click <strong>3-click centring</strong> (the orange circle icon) in the toolbar above the image.</li>
+          <li>Left-click once where the scan should start: on the crystal, about half a beam diameter in from one end.</li>
+          <li>The MD3 rotates 90&deg;. Left-click the same spot on the crystal again.</li>
+          <li>It rotates another 90&deg;. Left-click the same spot a third time.</li>
+          <li>The MD3 moves that spot onto the beam. A new, unsaved point appears at the beam cross with the pink beam circle around it, labelled with the next point number.</li>
+        </ol>
+      </li>
+      <li><strong>Save the start point.</strong> Right-click it and choose <strong>Save Point</strong>. It becomes a yellow circle with its name &mdash; Point-1.</li>
+      <li><strong>Centre and save the end point.</strong> Repeat steps 3 and 4 at the other end of the crystal, again about half a beam diameter in. Save it as Point-2. Both points are now centred in all three dimensions, so no separate depth check is needed.</li>
+      <li><strong>Select both points.</strong> Left-click the circle of the first point &mdash; not its label &mdash; then hold <strong>Ctrl</strong> and left-click the second. Both highlight together.</li>
+      <li><strong>Add the helical scan.</strong> With both still selected, right-click one of them and choose <strong>Add Helical Scan</strong>. A line is drawn between the points and the Helical Scan form opens. If you pick <strong>Add Line</strong> instead, right-click the line afterwards and choose <strong>Add Helical Scan</strong> from its menu.</li>
+      <li><strong>Set the parameters</strong> &mdash; start angle, rotation per image, number of images, exposure, transmission, resolution. A tested set is 450 &times; 0.2&deg; (90&deg;), 0.04&nbsp;s, 100&nbsp;% at 30&nbsp;&micro;m. Click <strong>Add</strong> to queue it.</li>
+      <li><strong>Run it.</strong> Snapshots are taken, the helical line and beam footprint are drawn on the first one, and the MD3 runs the line scan from one point to the other.</li>
+    </ol>
+    <p class="alert"><strong>Do not Shift-click on the image</strong> to select a point. Shift-click moves the sample to the position you clicked.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Checking it worked</h2>
+    <p>Snapshot 1 of every helical collection shows the path in SynchWeb: a line from start to end, the beam footprint along it, and a caption giving the length, width, beam size and sweep. The unmarked image is kept beside it, so you can see the crystal without the overlay.</p>
+  </section>
+
+  <p class="doc-updated">Not sure whether your crystals suit a helical collection? Mention it when you <a href="mailto:monica.green@ls-cat.org?subject=BEAMTIME%20REQUEST">request beamtime</a>, or ask <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a>.</p>
+</article>
+
+<!--#include virtual="trailer.html" -->

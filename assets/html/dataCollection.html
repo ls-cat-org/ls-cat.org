@@ -1,239 +1,101 @@
-<!DOCTYPE html>
-<header>
-    <div class="header-content">
-        <!--#include virtual="header.html" -->
+<!--#include virtual="header.html" -->
+
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Collecting</p>
+  <h1>Data collection</h1>
+  <p class="doc-lead">Beamline control runs in <strong>MXCuBE3</strong> in your browser &mdash; nothing to install. Collect at the station, from your desk, or hand the puck over and let the beamline work through it on its own. Every dataset is processed automatically and reported in SynchWeb while you are still at the controls.</p>
+
+  <section class="doc-section">
+    <h2>Three ways to collect</h2>
+    <div class="option-grid">
+      <a class="option" href="login.html">
+        <strong>On-site or remote &rarr;</strong>
+        <span>The same MXCuBE3 interface either way. Sign in with your Argonne identity and drive the beamline from wherever you are.</span>
+      </a>
+      <a class="option" href="unattended.html">
+        <strong>Unattended &rarr;</strong>
+        <span>Queue a puck for Auto Collect on 21-ID-D or 21-ID-F and the beamline mounts, centres, characterises and collects sample after sample.</span>
+      </a>
+      <a class="option" href="screening.html">
+        <strong>Mail-in &rarr;</strong>
+        <span>Ship your pucks and never travel. Collection runs unattended, or staff collect on your behalf by arrangement.</span>
+      </a>
     </div>
-</header>
+  </section>
 
-<style>
-    :root {
-        --ls-blue: #003366;
-        --ls-accent: #e62117;
-        --bg-gray: #f8f9fa;
-        --border-color: #dee2e6;
-    }
+  <section class="doc-section">
+    <h2>Before you collect</h2>
+    <ul class="tips">
+      <li><a href="pinsCapsVials.html">Pins and caps</a> &mdash; LS-CAT uses <strong>18&nbsp;mm pins</strong> (22&nbsp;mm overall). The robot will not mount an incompatible cap, and a pin of the wrong length puts your crystal outside the cryostream.</li>
+      <li><a href="registeringSamples.html">Register your samples</a> in SynchWeb before you ship. What you enter there is what the beamline works from &mdash; especially for unattended collection.</li>
+      <li><a href="shipping.html">Ship your dewar</a> with labels printed from SynchWeb.</li>
+      <li><a href="safety.html">File your ESAF</a>. On-site users need it at least 7 days before arriving; mail-in users need one too.</li>
+    </ul>
+  </section>
 
-    .ls-container {
-        max-width: 1024px;
-        margin: 20px auto;
-        padding: 0 15px;
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        color: #333;
-        line-height: 1.6;
-    }
-
-    /* Modern Alert for APS-U */
-    .aps-alert {
-        background-color: #fff3f3;
-        border-left: 5px solid var(--ls-accent);
-        padding: 1.5rem;
-        margin-bottom: 2rem;
-        border-radius: 4px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    }
-
-    .aps-alert h2 {
-        margin: 0 0 10px 0;
-        color: var(--ls-accent);
-        font-size: 1.25rem;
-    }
-
-    /* Grid Layout for Sections */
-    .info-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 20px;
-        margin-bottom: 30px;
-    }
-
-    .info-card {
-        background: white;
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        padding: 20px;
-        transition: transform 0.2s;
-    }
-
-    .info-card h3 {
-        margin-top: 0;
-        color: var(--ls-blue);
-        border-bottom: 2px solid var(--bg-gray);
-        padding-bottom: 10px;
-    }
-
-    /* File Table Styling */
-    .file-section {
-        background: white;
-        border: 1px solid var(--border-color);
-	border-radius: 8px;
-        overflow: hidden;
-    }
-
-    .file-table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    .file-table th {
-        background: var(--ls-blue);
-        color: white;
-        text-align: left;
-        padding: 12px 15px;
-    }
-
-    .file-table td {
-        padding: 12px 15px;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .file-table tr:hover { background-color: #f1f4f7; }
-
-    .btn-link {
-        display: inline-block;
-	padding: 6px 12px;
-        background: var(--ls-blue);
-        color: white !important;
-        text-decoration: none;
-        border-radius: 4px;
-        font-size: 0.85rem;
-    }
-
-    .tag {
-        font-size: 0.75rem;
-        padding: 2px 8px;
-        background: #eee;
-        border-radius: 10px;
-        color: #666;
-        margin-left: 5px;
-    }
-
-    @media (max-width: 600px) {
-	.info-grid { grid-template-columns: 1fr; }
-    }
-    
-    header, footer {
-	display: flex;
-	justify-content: center; /* Centers the content block */
-	width: 100%;
-    }
-    
-    .header-content, .footer-content {
-	width: 100%;
-	max-width: 1100px; /* Matches your .ls-container width */
-	padding: 0 15px;
-    }
-</style>
-
-<div class="ls-container">
-    <h2>Data Collection</h2>
-    <p>LS-CAT utilizes a web-based data collection system. We recommend using the latest version of Chrome, Firefox, or Safari for optimal performance. <a href="https://docs.google.com/document/d/1OrrKCY2Tw2cq5C9wSiGuKbh49mi0iJT_NCqmakaFOmw/edit?usp=sharing">View current software status notes.</a></p>
-
-    <!-- Core Guides -->
-    <div class="info-grid">
-        <div class="info-card">
-            <h3>Samples & Mounting</h3>
-            <p>We support <strong>18mm pins</strong> (22mm overall length). Proper mounting is essential for automated centering.</p>
-            <a href="pinsCapsVials.html">Mounting Specifications</a>
-        </div>
-        <div class="info-card">
-            <h3>Data Processing</h3>
-            <p>Support for XDS, HKL2000, and DIALS. View our comprehensive guides for site-specific processing.</p>
-            <a href="https://docs.google.com/document/d/1OhkBlLak9D_ZOB7RvLbqrcMfVgkmmV5aTNxZ4zwTSAQ/edit?usp=sharing">Processing Procedures</a>
-        </div>
-        <div class="info-card">
-            <h3>Data Transfer</h3>
-            <p><strong>Globus FTP</strong> is our preferred method for high-speed, reliable data transfer to your home institution.</p>
-            <a href="https://docs.google.com/document/d/1MChLkLAPGoQCx3AvL71KKQL73_0hsuhhglT0HtRQM_Q/edit?usp=sharing">Globus Setup Guide</a>
-        </div>
-    </div>
-
-    
-
-    <!-- Detector & Site Files -->
-    <h3>Detector Configurations & Site Files</h3>
-    <div class="file-section">
-        <table class="file-table">
-          <thead>
-                <tr>
-                    <th>Beamline</th>
-                    <th>Detector / Description</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>21-ID-D</strong></td>
-                    <td>Dectris Eiger2X 16M <span class="tag">Site File</span> <span class="tag">XDS.INP</span></td>
-                    <td>
-                        <a href="https://docs.google.com/document/d/1tKCTP4bXOpMRxrN53ijDHMQOLgqnJVmy4wiNyvg3WAA/pub" class="btn-link">Site File</a>
-                        <a href="https://docs.google.com/document/d/18zsrZVOTIXKai2VPmES3fMDkth_RsJvzcat4weHCdI8/pub" class="btn-link">XDS INP</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td><strong>21-ID-F</strong></td>
-                    <td>Dectris Eiger 9M</td>
-                    <td><a href="https://docs.google.com/document/d/1PnyOeimT_U7khsVIbE3vRSyZWaEPMnl0OooY6Dyhw6Y/edit?usp=sharing" class="btn-link">Site File</a></td>
-                </tr>
-                <tr>
-                    <td><strong>21-ID-G</strong></td>
-                    <td>Dectris Pilatus3X 6M</td>
-                    <td>
-                        <a href="https://docs.google.com/document/d/1OF19MDmNKQZtn1Hcgw7SwcsBBRxRtWk7HEQXczJH4r8/edit?usp=sharing" class="btn-link">Site File</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td><strong>Legacy</strong></td>
-                    <td>Rayonix MX 225/300 (Pre-2016)</td>
-                    <td><a href="https://docs.google.com/document/d/1h3ukIwveET5ygb0WZhL2JeDW-XCE-I_5WvSYuDkptvo/edit?usp=sharing" class="btn-link">Site File (Archive)</a></td>
-                </tr>
-                <tr>
-                    <td><strong>General</strong></td>
-                    <td>LS-CAT Master XDS.INP Template</td>
-                    <td><a href="https://docs.google.com/document/d/1in4cWSzhZ-YPmhUlvY04a2AiPZkg-d3Nl402_BSjhAg/edit?usp=sharing" class="btn-link" style="background:#444;">Get Template</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div style="margin-top: 20px; font-style: italic; font-size: 0.85rem; color: #666;">
-        Resolution Limits: 
-        <a href="https://drive.google.com/file/d/1-kJ2SO-VM7NLeq91_klsqr_06qJIsrx5/view?usp=drive_link">Eiger 9M</a> | 
-        <a href="https://drive.google.com/file/d/1XF-kArvp43OXO7Vqeu_7CbZJR0FJM_IW/view?usp=drive_link">MarMosaic 300</a>
-    </div>
-
-    <h3>Data Storage at LS-CAT</h3>
-    <p>
-      LS-CAT uses the open-source
-      <a target="lustre" href="https://www.lustre.org">Lustre file system</a> to manage data storage.
-      This file system was initially designed for use at supercomputer facilities by a private company
-      and is now open-source and maintained by the
-      <a href="https://www.opensfs.org/">OpenSFS consortium</a>. The Lustre file system stripes data
-      across a cluster of servers for high throughput with redundancy across both multiple disks and
-      multiple serves to protect your research from unrecoverable data loss.
+  <section class="doc-section">
+    <h2>What the beamline can do</h2>
+    <p>Full specifications for each station &mdash; energy range, flux, beam size and collimators, detector and goniometer &mdash; are on the <a href="index.html#beamlines">beamlines section</a> of the home page.</p>
+    <p>Collimators change without realigning the beam, so the beam size can follow the crystal rather than the other way round. During unattended collection the beamline chooses the collimator itself from the diffraction it has just measured.</p>
+    <p class="further">
+      Achievable resolution by detector distance:
+      <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1-kJ2SO-VM7NLeq91_klsqr_06qJIsrx5/view?usp=drive_link">EIGER 9M</a> ·
+      <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1XF-kArvp43OXO7Vqeu_7CbZJR0FJM_IW/view?usp=drive_link">MarMosaic 300</a>
     </p>
-    <p>
-      Our own Lustre configuration stores all data in at least 2 different places and provides 30Gbps
-      of read throughput, and Lustre can scale horizontally by adding more servers and disks to achieve
-      even higher throughput. At 100TB our Lustre configuration is less than 0.1% of the size of most
-      configurations, leaving ample room to scale as our organization expands.
-    </p>
+  </section>
 
-    <h3>Data Retention Policy (non-proprietary data)</h3>
-    <p>
-      For the benefit of our academic users, we guarantee retention of data on-site for 31 days.
-    </p>
-
-    <h3>Data Retention Policy (proprietary data)</h3>
-    <p>
-      For the security of our industrial users, we retain data for 8 days, see to it that our users have
-      retrieved all their data, and then promptly delete it from our on-site storage.
-    </p>
-</div>
-
-<footer>
-    <div class="footer-content">
-        <!--#include virtual="trailer.html" -->
+  <section class="doc-section">
+    <h2>Difficult crystals</h2>
+    <p>Two techniques for samples that will not give you a dataset from a single point, both on <strong>21-ID-D</strong> and <strong>21-ID-F</strong>, and both the same whether you are driving or the beamline is.</p>
+    <div class="option-grid">
+      <a class="option" href="xrayCentring.html">
+        <strong>X-ray centring &rarr;</strong>
+        <span>Optical centring finds the loop, not the crystal inside it. A grid of low-dose exposures over the loop is scored cell by cell into a heat map, and the best spot moves into the beam.</span>
+      </a>
+      <a class="option" href="helical.html">
+        <strong>Helical collection &rarr;</strong>
+        <span>On a crystal longer than the beam, sweep along a line through it so each image falls on fresh material. More photons before radiation damage sets the limit.</span>
+      </a>
     </div>
-</footer>
+    <p class="alert"><strong>Worth asking for.</strong> If your crystals are long and thin, or you are working at room temperature, say so when you request beamtime &mdash; these are often the difference between a usable map and a marginal one.</p>
+  </section>
 
+  <section class="doc-section">
+    <h2>After you collect</h2>
+    <div class="option-grid">
+      <a class="option" href="dataProcessing.html">
+        <strong>Automatic processing &rarr;</strong>
+        <span>Fast_DP, xia2 (3dii) and autoPROC / STARANISO run on every collection, with xtriage on every processed dataset. Results appear in SynchWeb within minutes.</span>
+      </a>
+      <a class="option" href="ownProcessing.html">
+        <strong>Processing it yourself &rarr;</strong>
+        <span>HKL2000, HKL3000 and XDS need a site file or <code>XDS.INP</code> from us. DIALS and autoPROC read the HDF5 master directly and need nothing.</span>
+      </a>
+      <a class="option" href="login.html">
+        <strong>Download with Globus &rarr;</strong>
+        <span>Your data are available from the "LS-CAT Data" Globus collection using the same Argonne identity.</span>
+      </a>
+    </div>
+  </section>
 
+  <section class="doc-section">
+    <h2>How long we keep your data</h2>
+    <div class="retention-grid">
+      <div class="retention">
+        <span class="retention-n">30 days</span>
+        <strong>Academic and non-proprietary</strong>
+        <p>Guaranteed on-site retention after your collection date.</p>
+      </div>
+      <div class="retention">
+        <span class="retention-n">8 days</span>
+        <strong>Proprietary industrial</strong>
+        <p>We confirm you have retrieved everything, then promptly delete it from on-site storage.</p>
+      </div>
+    </div>
+    <p>Data are held on a replicated Lustre file system, stored in at least two places, so a disk failure does not cost you an experiment. Reprocessing works on data still on disk &mdash; see <a href="dataProcessing.html">automated processing</a>.</p>
+  </section>
+
+  <p class="doc-updated">Planning something unusual &mdash; room temperature, a long wavelength, a sample that will not survive a full dataset? Email <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a> before your beamtime and we will work out how to collect it.</p>
+</article>
+
+<!--#include virtual="trailer.html" -->

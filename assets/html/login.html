@@ -1,71 +1,70 @@
 <!--#include virtual="header.html" -->
-<table width="1024"><tr><td>
 
-<h2>IMPORTANT</h2>
-<p>
-  Please read the <a href="termsOfService.html">Terms of Service</a> before accessing our remote data 
-  collection interface. By logging in, you are acknowleding that you have read and accepted them.
-</p>
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Remote access</p>
+  <h1>Remote access and data download</h1>
+  <p class="doc-lead">Sign in with your Argonne National Laboratory identity to run your experiment in MXCuBE3 and to download your data through Globus. The same identity is used for both.</p>
 
-<br>
+  <p class="alert"><strong>Before you sign in:</strong> please read our <a href="termsOfService.html">terms of service</a>. By logging in you acknowledge that you have read and accepted them.</p>
 
-<h3>Crystallographic Data Collection</h3>
-<p>LS-CAT uses the MXCuBE3 remote interface for beamline controls and data collection. To access the
-  interface for one of our beamlimes, please click the corresponding link below:</p>
-<ul>
-  <li>21-ID-D: <a href="https://mxcube-21d.ls-cat.org">https://mxcube-21d.ls-cat.org</a></li>
-  <li>21-ID-F: <i>(in scientific commissioning, coming soon)</i></li>
-  <li>21-ID-G: <i>(closed for upgrades until 2027)</i></li>
-</ul>
-<br>
+  <section class="doc-section">
+    <h2>Beamline control</h2>
+    <p>LS-CAT uses the MXCuBE3 remote interface for beamline control and data collection. Open the interface for your station:</p>
+    <figure class="shot">
+      <img src="mxcube-datacollection.png" alt="MXCuBE3 running in a browser on 21-ID-F: a crystal centred in a loop in the sample view, with energy, resolution, transmission, shutter and ring-current readouts across the top and the beamline motors down the left" width="1570" height="1128">
+      <figcaption>Collecting on 21-ID-F from a browser: the sample view with a crystal centred by three-click centring, live beamline readouts along the top, and the queue on the right. Nothing to install &mdash; this is a web page.</figcaption>
+    </figure>
+    <div class="option-grid">
+      <a class="option" href="https://mxcube-21d.ls-cat.org">
+        <strong>MXCuBE3 · 21-ID-D →</strong>
+        <span class="mono">mxcube-21d.ls-cat.org</span>
+        <span>Tunable microfocus · EIGER2 X 16M</span>
+      </a>
+      <a class="option" href="https://mxcube-21f.ls-cat.org">
+        <strong>MXCuBE3 · 21-ID-F →</strong>
+        <span class="mono">mxcube-21f.ls-cat.org</span>
+        <span>High-throughput · EIGER 9M</span>
+      </a>
+      <div class="option option-off">
+        <strong>MXCuBE3 · 21-ID-G</strong>
+        <span>Closed for upgrades until 2027</span>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="mxcube-beamsize.png" alt="A zoomed view of a crystal in a loop on 21-ID-F, with a circle marking the collimated beam footprint over the centring point" width="1566" height="1127">
+      <figcaption>Zoom in and the circle shows the collimated beam over your centring point. Collimators change without realigning the beam, so you can size the beam to the crystal in front of you.</figcaption>
+    </figure>
 
-<h3>Data Retrieval</h3>
-<p>LS-CAT retains our data on-site for 30 days following the end of the experimental data collection date
-  and uses Globus to manage access to data. Our Globus GCSv5 collection can be found by logging into Globus
-  using your Argonne National Laboratory identity and clicking the following link:</p>
-<ul>
-  <li><a href="https://app.globus.org/file-manager/collections/c76575d2-8574-450a-bd40-3030453bd852">
-      https://app.globus.org/file-manager/collections/c76575d2-8574-450a-bd40-3030453bd852
-  </a></li>
-</ul>
-<br>
+    <figure class="shot">
+      <img src="mxcube-autocollect.png" alt="The sample view on 21-ID-F: a dewar map of 37 puck positions on the left, the pins in puck CSBID-01 in the middle, and on the right a sample with its crystal snapshot, its queue and automatic processing results from fast_dp, autoPROC, STARANISO and xia2" width="1570" height="1412">
+      <figcaption>The sample view: 37 puck positions in the dewar on the left, the pins in a puck in the middle, and on the right the sample you are working on &mdash; its snapshot, its queue, and the processing results already back from ISPyB. Here, 1.50 &Aring; in <em>P</em>2<sub>1</sub>2<sub>1</sub>2 from four pipelines.</figcaption>
+    </figure>
 
-<h3>Please note the following:</h3>
-<ol><i>
-    <li>
-      The globus.org UUID for our Globus GCSv5 endpoint ("LS-CAT Data") is:<br> c76575d2-8574-450a-bd40-3030453bd852
-    </li>
-    <br>
-    <li>
-      You must select Argonne National Laboratory as your identity provider to access your data in Globus.
-      Your ANL identity must be linked to your Globus account. Please note that this is the also same login
-      mechanism and identity you used to log into LS-CAT's mxcube3-based remote interface.
-    </li>
-    <br>
-</i></ol>
+    <p><a href="https://synchweb.ls-cat.org">SynchWeb</a> is where you register samples, follow your collections and review automatic processing results. See the <a href="synchwebOverview.html">SynchWeb / ISPyB guide</a>.</p>
+  </section>
 
-<h3>Troubleshooting:</h3>
-<p>
-  If you are unable to log into LS-CAT's mxcube3-based remote interface to perform crystallographic
-  data collection, please send an email to administrator@ls-cat.org with your APS badge number and
-  the ESAF you are using in the following subject line:
-</p>
-<ul>
-  <li>
-    Need Remote Access: Badge [badge-number], ESAF [esaf-number]
-  </li>
-</ul>
+  <section class="doc-section">
+    <h2>Downloading your data</h2>
+    <p>LS-CAT keeps your data on site for <strong>30 days</strong> after the end of your collection date &mdash; <strong>8 days</strong> for proprietary industrial data, which we then delete once you confirm you have everything. Globus manages access. Log in to Globus with your Argonne National Laboratory identity, then open our collection:</p>
+    <p><a class="btn btn-primary" href="https://app.globus.org/file-manager/collections/c76575d2-8574-450a-bd40-3030453bd852">Open the LS-CAT Data collection</a></p>
+    <dl class="factlist">
+      <dt>Collection name</dt><dd>LS-CAT Data</dd>
+      <dt>Endpoint UUID</dt><dd class="mono">c76575d2-8574-450a-bd40-3030453bd852</dd>
+      <dt>Identity provider</dt><dd>Argonne National Laboratory. Your ANL identity must be linked to your Globus account.</dd>
+    </dl>
+  </section>
 
-<p>
-  If you are unable to log into LS-CAT's mxcube3-based remote interface or download your data via Globus,
-  please send an email to administrator@ls-cat.org with your APS badge number and the ESAF number of the
-  data you need access to in the following subject line:
-</p>
-<ul>
-  <li>
-    Need Globus Access: Badge [badge-number], ESAF [esaf-number]
-  </li>
-</ul>
-</td></tr></table>
+  <section class="doc-section">
+    <h2>Troubleshooting</h2>
+    <p>If you can't sign in to MXCuBE3, or you can't download your data from Globus, email <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a> with your APS badge number and your ESAF number, using one of these subject lines:</p>
+    <ul class="codelines">
+      <li><span class="codeline">Need Remote Access: Badge [badge-number], ESAF [esaf-number]</span><span class="codenote">Can't sign in to MXCuBE3</span></li>
+      <li><span class="codeline">Need Globus Access: Badge [badge-number], ESAF [esaf-number]</span><span class="codenote">Can't download your data</span></li>
+    </ul>
+    <p>Filing an ESAF is what grants Globus access, so if you have just filed one, allow a little time before trying again.</p>
+  </section>
+
+  <p class="doc-updated">Still stuck? Email <a href="mailto:administrator@ls-cat.org">administrator@ls-cat.org</a> or your LS-CAT staff contact.</p>
+</article>
 
 <!--#include virtual="trailer.html" -->

@@ -1,83 +1,103 @@
 <!DOCTYPE html>
 <!--#config timefmt="%Y%m%d%H%M%S" -->
 <!--#set var="xtra" value="?a=${DATE_LOCAL}" -->
-<html>
+<html lang="en">
 <head>
-    <title>Life Sciences Collaborative Access Team</title>
-    <link rel="icon" href="lsfavicon.png" type="image/png" />
-    <link rel="stylesheet" href="ls-cat.css" type="text/css" />
-    <style media="all" type="text/css">@import "all.css";</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LS-CAT · Life Sciences Collaborative Access Team · APS Sector 21</title>
+  <meta name="description" content="LS-CAT operates three macromolecular crystallography beamlines (21-ID-D, 21-ID-F, 21-ID-G) at the Advanced Photon Source, Argonne National Laboratory.">
+  <link rel="icon" href="lsfavicon.png" type="image/png">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- We use "wrapper" here because your all.css sets this to 1024px -->
-<div class="wrapper">
-    
-    <!-- 1. Top Section: Logo and Contacts -->
-    <!-- We use a simple table here to match your old layout style within the 1024px width -->
-    <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px;">
-      <tr>
-        <td width="100"><a href="index.html"><img border="0" width="96" height="120" src="ls-cat_logo.svg"/></a></td>
-        <td>
-          <h1 style="margin:0;"><a href="index.html" style="text-decoration:none; color:#003366;">LS-CAT</a></h1>
-          <h3 style="margin:0; font-weight:normal; color:#666;">Life Sciences Collaborative Access Team</h3>
-        </td>
-        <td align="right" style="font-size: 0.9rem; line-height: 1.4;">
-            9700 S. Cass Ave, Bldg 436A<br/>
-            Lemont, IL 60439<br/>
-            <strong>Main:</strong> 630-252-0222<br/>
-            <strong>Help:</strong> administrator@ls-cat.org
-        </td>
-      </tr>
-    </table>
+<div class="utility">
+  <div class="container">
+    <span>Advanced Photon Source · Sector 21 · Argonne National Laboratory</span>
+    <nav aria-label="Schedules">
+      <a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FChicago&showPrint=0&showTabs=0&showCalendars=0&title=LS-CAT%20Beamtime%20Schedule&src=Y19mNjQ1ZThkNTJlYzkwNjViN2I0MzNhNGQ1ODZiZGZiODRiODEzMTJlMjE5YWI2N2RmNzc5MDI3ZWI2ZDc0ZjhkQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19mYzRkMDIwYzk0OTg4ZDg0YzgwOGY0NmUzN2E0NDQ1MGNmMWM2YTZkYzhhN2NiZjhiM2E0YmY5Zjk5NTM0NjBmQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19hYTRkZTkxMGQyNWU4ZTVmNGM1YzBkM2QzZDBhYzIxMGUwN2UxMGVlYzcwOGQzYzU4MDJmODlhYzliOTg5OTA2QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y182N2E3ZjYzZjMxMDgwODUxNjg3YmFhZjE0YjkzZWViN2VkODVmM2E0YWUyNjdiOGJkZTU0Y2I4YzM3YjY0YjUyQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y183YjJlMmE0ZmY4ZDFjMTg3Y2I4NTgzMjlhZWJiZDI5NTMyMzkzNjYzMDBlZmMwYjBkY2ZlM2I5YjYwYTQyYTM5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19iZTA3MzMwMGU1ZTMxMTIyOTczODVlYWRiY2RkOTUzNjgwMzk2ZjQ5YWZhMjY3ZmE0ZjE1MGNmYWRkYWI3ODc5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y183YTExNTQzNjExYmZmZjFkZjExNTBhMzNiM2I4ZmVjNWI5ZmUzYjU5YmQyMmQ5MDQwZDg0MDY1MDlkYmNmNzc0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19lYzZjZTNjYmQ2NzlmYzQzZmNiOTBhYWRiNWFmYTg3MGZlMDU0YjVjMmU5ZjI5NDZjZGY4MGZiZDAwYzk2ODEyQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y180YmU3M2YzMjIzNThhMTc5NDI1ZDM0N2ZiZGVhYzZlMzgyOTk0OGQ5YzU4NDdmZWU5YTJhMmJmNmE0ZTFjNjZmQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&color=%233f51b5&color=%23e67c73&color=%23616161&color=%233f51b5&color=%23e67c73&color=%23616161&color=%233f51b5&color=%23e67c73&color=%23616161">LS-CAT beamtime calendar</a>
+      <a target="_blank" rel="noopener" href="https://www.aps.anl.gov/Machine-Status/APS-Long-Range-Operations-Schedule">APS operations schedule</a>
+      <a target="_blank" rel="noopener" href="https://ls-cat.basecamphq.com">Member project site</a>
+    </nav>
+  </div>
+</div>
 
-    <!-- 2. Navigation Section -->
-    <!-- We keep the "nav-wrapper" and "nav" classes so all.css can style them -->
-    <div class="nav-wrapper">
-        <div class="nav">
-            <ul id="navigation">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contacts.html">Staff</a></li>
-                
-                <li>
-                    <a href="termsOfService.html">Beamtime</a>
-                    <div class="sub">
-                      <ul>
-                        <li><a href="members.html">Full Members</a></li>
-			<li><a href="acm.html">Associate Members</a></li>
-                        <li><a href="generalusers.html">APS General Users</a></li>
-			<li><a href="industrialusers.html">Industrial Users</a></li>
-			<li><a href="screening.html">Mail In</a></li>
-			<li><a href="noxrayesaf.html">No X-ray ESAF</a></li>
-			<li><a href="cancel.html">Cancellation Policy</a></li>
-                      </ul>
-                      <div class="btm-bg"></div>
-                    </div>
-                </li>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="ls-cat_logo.svg" alt="" width="44" height="55">
+      <span class="brand-name"><strong>LS-CAT</strong><span>Life Sciences Collaborative Access Team</span></span>
+    </a>
 
-                <li>
-                    <a href="termsOfService.html">Using LS-CAT</a>
-                    <div class="sub">
-                      <ul>
-			<li><a href="termsOfService.html">Terms of Service</a></li>
-			<li><a href="safety.html">Safety</a></li>
-			<li><a href="noxrayesaf.html">No X-ray ESAF</a></li>
-                        <li><a href="pinsCapsVials.html">Pins & Caps</a></li>
-			<li><a href="robotSupplies.html">Robot Supplies</a></li>
-			<li><a href="shipping.html">Shipping</a></li>
-			<li><a href="shipping.html">Screening</a></li>
-                        <li><a href="dataCollection.html">Data Collection</a></li>
-		<li><a href="synchwebOverview.html"><strong>SynchWeb / ISPyB Guide</strong></a></li>
-	     		<li><a href="hkl.html">HKL Acknowledgment</a></li>
-                      </ul>
-                      <div class="btm-bg"></div>
-                    </div>
-                </li>
-
-                <li><a href="feedback.html">Feedback</a></li>
-                <li><a href="login.html">Remote Access</a></li>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#beamlines">Beamlines</a></li>
+        <li class="has-sub">
+          <a href="index.html#access">Beamtime</a>
+          <div class="sub">
+            <ul>
+              <li><a href="members.html">Full members</a></li>
+              <li><a href="acm.html">Associate members</a></li>
+              <li><a href="generalusers.html">APS general users</a></li>
+              <li><a href="industrialusers.html">Industrial users</a></li>
+              <li><a href="screening.html">Mail-in</a></li>
+              <li><a href="noxrayesaf.html">No X-ray ESAF</a></li>
+              <li><a href="cancel.html">Cancellation policy</a></li>
             </ul>
-        </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="index.html#guides">Using LS-CAT</a>
+          <div class="sub sub-wide">
+            <div class="sub-groups">
+              <div class="sub-group">
+                <p class="sub-label">Before you come</p>
+                <ul>
+                  <li><a href="safety.html">Safety &amp; ESAFs</a></li>
+                  <li><a href="pinsCapsVials.html">Pins &amp; caps</a></li>
+                  <li><a href="robotSupplies.html">Robot supplies</a></li>
+                  <li><a href="shipping.html">Shipping</a></li>
+                </ul>
+              </div>
+              <div class="sub-group">
+                <p class="sub-label">Collecting</p>
+                <ul>
+                  <li><a href="dataCollection.html">Data collection</a></li>
+                  <li><a href="xrayCentring.html">X-ray centring</a></li>
+                  <li><a href="helical.html">Helical collection</a></li>
+                  <li><a href="unattended.html">Unattended collection</a></li>
+                  <li><a href="login.html">Remote access &amp; Globus</a></li>
+                </ul>
+              </div>
+              <div class="sub-group">
+                <p class="sub-label">After collection</p>
+                <ul>
+                  <li><a href="dataProcessing.html">Data processing</a></li>
+                  <li><a href="ownProcessing.html">Processing your own data</a></li>
+                </ul>
+                <p class="sub-label">Reference</p>
+                <ul>
+                  <li><a href="synchwebOverview.html">SynchWeb / ISPyB guide</a></li>
+                  <li><a href="termsOfService.html">Terms of service</a></li>
+                  <li><a href="hkl.html">HKL acknowledgment</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contacts.html">Staff</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-outline" href="https://synchweb.ls-cat.org">SynchWeb</a>
+      <a class="btn btn-primary" href="/remote/">Remote access</a>
     </div>
-<!--</div>-->
+  </div>
+</header>
+
+<main id="main" class="wrapper">

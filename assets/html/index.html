@@ -1,21 +1,208 @@
 <!--#include virtual="header.html" -->
-<!-- Three column table -->
-<table width="100%" max-width="1024" border="1">
+<div class="home">
 
-  <!-- Left Hand Side, -->
-  <td valign="top"><div class="lhs">
-  <!--#include virtual="lhs.html" -->
-  </div></td>
+<!-- Hero -->
+<section class="band band-dark hero">
+  <img class="hero-art" src="hero-diffraction.jpg" alt="" width="1000" height="1000" fetchpriority="high">
+  <div class="container">
+    <p class="kicker">Macromolecular crystallography · APS Sector 21</p>
+    <h1>From the routine to the barely possible.</h1>
+    <p class="hero-lead">Three crystallography stations on the upgraded APS &mdash; one tunable microfocus, two high-throughput &mdash; for routine datasets, microcrystals and room-temperature work alike, and for the methods that come next. Backed by staff who have supported structural biology users since 1998.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-light btn-lg" href="#access">Request beamtime</a>
+      <a class="btn btn-ghost btn-lg" href="#beamlines">Explore the beamlines</a>
+    </div>
+    <ul class="promises">
+      <li><a href="dataProcessing.html">Every dataset processed for you</a></li>
+      <li><a href="unattended.html">Unattended collection on 21-ID-D and 21-ID-F</a></li>
+      <li><a href="login.html">Download your data with Globus</a></li>
+    </ul>
+    <!--#include virtual="status.html" -->
+  </div>
+</section>
 
+<!-- Key figures -->
+<section class="band band-mist band-tight" aria-label="Facility at a glance">
+  <div class="container figures">
+    <div class="figure"><strong>6–20 keV</strong><span>Tunable energy on 21-ID-D for SAD and MAD</span></div>
+    <div class="figure"><strong>Unattended</strong><span>Queue your pucks and go &mdash; UDC on 21-ID-D and 21-ID-F</span></div>
+    <div class="figure"><strong>37 UniPucks</strong><span>Dewar capacity &mdash; 592 samples loaded at once</span></div>
+    <div class="figure"><strong>Since 1998</strong><span>Staff supporting structural biology users</span></div>
+  </div>
+</section>
 
-  <!-- Right Hand Side -->
-  <td valign="top" max-width="33%" width="252"><div class="rhs">
-  <!--#include virtual="rhs.html" -->
-  </div></td>
+<!-- What's new -->
+<section class="band" id="news">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">What's new at Sector 21</p>
+        <h2>A rebuilt facility for the APS-U era</h2>
+      </div>
+    </div>
+    <!--#include virtual="news.html" -->
+  </div>
+</section>
 
+<!-- Science highlights (edit highlights.html) -->
+<section class="band band-dark" id="science">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker kicker-light">Science from Sector 21</p>
+        <h2>Discoveries made with LS-CAT data</h2>
+        <p class="section-lead lead-light">Structures solved on our beamlines by member labs, general users and industry.</p>
+      </div>
+    </div>
+    <!--#include virtual="highlights.html" -->
+  </div>
+</section>
 
-</tr>
-</table>
+<!-- Beamlines -->
+<section class="band band-mist" id="beamlines">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Beamlines</p>
+        <h2>Three stations, one canted undulator sector</h2>
+        <p class="section-lead">Every station has an Arinax MD3-UP microdiffractometer, a robotic UniPuck sample changer, and on-site, remote or mail-in access. Collimators change without realigning the beam, so the beam size can follow the crystal rather than the other way round.</p>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="beamline">
+        <div class="beamline-head d"><div class="station">21-ID-D</div><div class="role">Tunable microfocus · serial &amp; room temperature</div></div>
+        <dl class="specs">
+          <dt>Energy</dt><dd>6–20 keV, Kohzu Si(111) DCM</dd>
+          <dt>Flux</dt><dd>1.5 × 10<sup>13</sup> ph/s at 200 mA</dd>
+          <dt>Beam</dt><dd>40 µm focused; collimated 5, 10, 20, 30, 50 µm</dd>
+          <dt>Detector</dt><dd>DECTRIS EIGER2 X 16M</dd>
+          <dt>Goniometer</dt><dd>MD3-UP with kappa</dd>
+          <dt>Techniques</dt><dd>Mesh scan, X-ray centring, helical</dd>
+          <dt>Also</dt><dd>Arinax HC-Lab humidity control</dd>
+          <dt>Collection</dt><dd>On-site, remote or unattended</dd>
+          <dt>Status</dt><dd>Operational · on-site and remote</dd>
+        </dl>
+        <a class="more" href="dataCollection.html">Collecting data →</a>
+      </div>
+      <div class="beamline">
+        <div class="beamline-head"><div class="station">21-ID-F</div><div class="role">High-throughput · Se-SAD</div></div>
+        <dl class="specs">
+          <dt>Energy</dt><dd>12.7 keV fixed, diamond Laue</dd>
+          <dt>Flux</dt><dd>6 × 10<sup>12</sup> ph/s at 200 mA</dd>
+          <dt>Beam</dt><dd>50 × 50 µm; collimated 5, 10, 20, 30, 50 µm</dd>
+          <dt>Detector</dt><dd>DECTRIS EIGER 9M</dd>
+          <dt>Goniometer</dt><dd>MD3-UP</dd>
+          <dt>Techniques</dt><dd>Mesh scan, X-ray centring, helical</dd>
+          <dt>Collection</dt><dd>On-site, remote or unattended</dd>
+          <dt>Status</dt><dd>Operational · on-site and remote</dd>
+        </dl>
+        <a class="more" href="dataCollection.html">Collecting data →</a>
+      </div>
+      <div class="beamline">
+        <div class="beamline-head g"><div class="station">21-ID-G</div><div class="role">High-throughput · Se-SAD</div></div>
+        <dl class="specs">
+          <dt>Energy</dt><dd>12.7 keV fixed, diamond Laue</dd>
+          <dt>Flux</dt><dd>4.6 × 10<sup>12</sup> ph/s at 200 mA</dd>
+          <dt>Beam</dt><dd>50 × 50 µm; collimated 5, 10, 20, 30, 50 µm</dd>
+          <dt>Detector</dt><dd>DECTRIS PILATUS3 X 6M</dd>
+          <dt>Goniometer</dt><dd>MD3-UP</dd>
+          <dt>Status</dt><dd>Offline for upgrades until 2027</dd>
+        </dl>
+        <a class="more" href="about.html">About the sector →</a>
+      </div>
+    </div>
+    <div class="photo-pair">
+      <figure class="photo-figure">
+        <img src="21idd-station.jpg" alt="Inside the 21-ID-D experiment station: EIGER2 X 16M detector, Arinax MD3-UP diffractometer, robot arm and UniPuck sample dewar" width="1600" height="1000" loading="lazy">
+        <figcaption>Inside 21-ID-D: the EIGER2 X 16M detector (left), Arinax MD3-UP microdiffractometer, robotic sample changer and its UniPuck storage dewar.</figcaption>
+      </figure>
+      <figure class="photo-figure">
+        <img src="mxcube-datacollection.png" alt="MXCuBE3 running in a browser on 21-ID-F, with a crystal centred in a loop in the sample view and live beamline readouts across the top" width="1570" height="1128" loading="lazy">
+        <figcaption>The same beamline from your desk: MXCuBE3 in a browser on 21-ID-F, a crystal centred in the loop and the beamline live along the top.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
+<!-- Pipeline -->
+<section class="band" id="capabilities">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">From crystal to model</p>
+        <h2>One connected pipeline</h2>
+      </div>
+    </div>
+    <ol class="pipeline">
+      <li><span class="n">01 · Plan</span><h3>Register samples</h3><p>Proteins, pucks and diffraction plans in SynchWeb / ISPyB.</p></li>
+      <li><span class="n">02 · Ship</span><h3>Send your dewar</h3><p>Barcoded UniPucks, scanned into the sample changer on arrival.</p></li>
+      <li><span class="n">03 · Collect</span><h3>On-site or remote</h3><p>Beamline control in MXCuBE3 from anywhere.</p></li>
+      <li><span class="n">04 · Process</span><h3>Automatic results</h3><p>fast_dp, xia2/XDS, autoPROC and DIMPLE, reported in SynchWeb.</p></li>
+      <li><span class="n">05 · Download</span><h3>Globus transfer</h3><p>From the "LS-CAT Data" collection, kept on site for 30 days.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Access -->
+<section class="band band-mist" id="access">
+  <div class="container split">
+    <div class="lead">
+      <p class="kicker">Get beamtime</p>
+      <h2>Access for members, general users and industry</h2>
+      <p>Read our <a href="termsOfService.html">terms of service</a>, then email Monica Chiuso at <a href="mailto:monica.green@ls-cat.org?subject=BEAMTIME%20REQUEST">monica.green@ls-cat.org</a> with "BEAMTIME REQUEST" in the subject and we'll find the best slot for your project. On-site users must submit an <a target="_blank" rel="noopener" href="https://beam.aps.anl.gov/pls/apsweb/esaf0001.start_page">ESAF</a> at least 7 days before arriving.</p>
+      <a class="btn btn-primary btn-lg" href="mailto:monica.green@ls-cat.org?subject=BEAMTIME%20REQUEST">Request beamtime</a>
+    </div>
+    <div class="options">
+      <a class="option" href="members.html"><strong>Member institutions →</strong><span>Full and associate members schedule through LS-CAT.</span></a>
+      <a class="option" href="generalusers.html"><strong>APS general users →</strong><span>Free access: propose for 21-ID-D, F or G through the APS General User Program.</span></a>
+      <a class="option" href="industrialusers.html"><strong>Industrial users →</strong><span>Proprietary access for companies.</span></a>
+      <a class="option" href="screening.html"><strong>Mail-in →</strong><span>Ship your pucks; collection runs unattended on 21-ID-D and 21-ID-F.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Guides and members -->
+<section class="band" id="guides">
+  <div class="container two-col">
+    <div>
+      <h2>User guides</h2>
+      <ul class="link-list">
+        <li><a href="safety.html">Safety &amp; ESAFs</a></li>
+        <li><a href="pinsCapsVials.html">Pins &amp; caps</a></li>
+        <li><a href="robotSupplies.html">Robot supplies</a></li>
+        <li><a href="shipping.html">Shipping your dewar</a></li>
+        <li><a href="dataCollection.html">Data collection</a></li>
+        <li><a href="unattended.html">Unattended collection</a></li>
+        <li><a href="xrayCentring.html">X-ray centring</a></li>
+        <li><a href="helical.html">Helical collection</a></li>
+        <li><a href="dataProcessing.html">Data processing</a></li>
+        <li><a href="ownProcessing.html">Processing your own data</a></li>
+        <li><a href="synchwebOverview.html">SynchWeb / ISPyB guide</a></li>
+        <li><a href="login.html">Remote access &amp; Globus</a></li>
+        <li><a href="termsOfService.html">Terms of service</a></li>
+        <li><a href="hkl.html">HKL acknowledgment</a></li>
+      </ul>
+    </div>
+    <div id="members">
+      <h2>Member institutions</h2>
+      <p class="section-lead">LS-CAT is a consortium of research institutions, with Northwestern University as managing partner.</p>
+      <!--#include virtual="logotable.html" -->
+    </div>
+  </div>
+</section>
+
+<!-- Acknowledgment -->
+<section class="band band-tight">
+  <div class="container">
+    <div class="ack">
+      <div>
+        <h2>Publishing LS-CAT data?</h2>
+        <p class="note">Please name the beamline (for example 21-ID-D) in your methods and include this acknowledgment.</p>
+      </div>
+      <blockquote>This research used resources of the Advanced Photon Source, a U.S. Department of Energy (DOE) Office of Science User Facility operated for the DOE Office of Science by Argonne National Laboratory under Contract No. DE-AC02-06CH11357. Use of the LS-CAT Sector 21 was supported by the Michigan Economic Development Corporation and the Michigan Technology Tri-Corridor (Grant 085P1000817).</blockquote>
+    </div>
+  </div>
+</section>
+
+</div>
 <!--#include virtual="trailer.html" -->
-

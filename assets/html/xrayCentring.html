@@ -1,0 +1,66 @@
+<!--#include virtual="header.html" -->
+
+<article class="doc">
+  <p class="kicker">Using LS-CAT · Collecting</p>
+  <h1>X-ray centring in MXCuBE3</h1>
+  <p class="doc-lead">X-ray centring finds your crystal with the beam instead of your eyes. MXCuBE3 shoots a fast grid of low-dose exposures over the loop, scores each cell for diffraction, and moves the best spot into the beam. Available on <strong>21-ID-D</strong> and <strong>21-ID-F</strong>.</p>
+
+  <section class="doc-section">
+    <h2>When to use it</h2>
+    <p>Use X-ray centring when the crystal is small, hard to see, or hidden in frozen solvent &mdash; or when you want the best-diffracting part of a larger crystal rather than whichever part you happened to centre on.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Before you start</h2>
+    <ul class="tips">
+      <li>You are logged in to MXCuBE3 for your station, and your samples are loaded from ISPyB.</li>
+      <li>The sample is mounted and the loop is visible in the sample view.</li>
+      <li>The hutch is searched and the station shutter can open &mdash; beam available.</li>
+      <li>The detector is ready, not in an error state, and the detector distance is set within the station's range (135&ndash;800&nbsp;mm on 21-ID-F).</li>
+    </ul>
+  </section>
+
+  <section class="doc-section">
+    <h2>Step by step</h2>
+    <ol class="numbered">
+      <li><strong>Centre the loop.</strong> Click <strong>3-click centring</strong> and click the loop centre three times as the sample rotates. The loop should stay on the beam cross as it turns. You can also turn on automatic loop centring in the MXCuBE3 <strong>Settings</strong> drop-down, and the loop is centred after each mount &mdash; check it landed on the beam cross, and fix it with 3-click centring if not.</li>
+      <li><strong>Turn the loop face-on.</strong> Rotate omega until the flat face of the loop points at the camera, giving the widest view. The first grid works best face-on.</li>
+      <li><strong>Pick a zoom level.</strong> Zoom in until the loop fills most of the sample view, with the whole loop still visible.</li>
+      <li><strong>Draw the grid.</strong> Choose the grid tool in the sample-view toolbar, click at the top-left corner of the loop and drag to the bottom-right, leaving a little margin. <strong>Save the grid before going on</strong> &mdash; an unsaved grid cannot be used for a task.</li>
+      <li><strong>Match cell size to the beam.</strong> Set the grid cell size close to the aperture in use &mdash; 50, 30, 20, 10 or 5&nbsp;&micro;m. Smaller cells give a sharper map but take longer.</li>
+      <li><strong>Add the X-ray centring task.</strong> Right-click the grid and choose <strong>X-ray centring</strong>. A parameter window opens.</li>
+      <li><strong>Check the parameters.</strong> Set the resolution close to what you expect from your crystal, so the spots land on the detector and get scored. Keep the LS-CAT defaults for exposure time and transmission; otherwise change only the file prefix or run number.</li>
+      <li><strong>Run it.</strong> Click <strong>Run now</strong> &mdash; there is no need to add it to the queue. MXCuBE3 opens the shutter, scans the grid, and builds a heat map over it as results come in.</li>
+    </ol>
+    <p class="alert">If you are not sure about a parameter, leave the default and ask your LS-CAT contact.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Reading the heat map</h2>
+    <p>Bright cells mean strong diffraction; dark cells mean little or none.</p>
+    <ul class="tips">
+      <li><strong>One clear hot spot.</strong> MXCuBE3 moves it into the beam and saves it as a centred position. You are ready to collect.</li>
+      <li><strong>Several hot spots.</strong> You have more than one crystal, or a cracked one. Pick the best spot, or draw a smaller grid around it and run again.</li>
+      <li><strong>No hot spots.</strong> See troubleshooting below before trying again.</li>
+    </ul>
+    <p>To collect, right-click the centred position and add a <strong>Characterisation</strong> for a strategy, or a <strong>Standard collection</strong>, then run the queue as usual. On a crystal longer than the beam, consider a <a href="helical.html">helical collection</a> instead of a single point.</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>Tips and troubleshooting</h2>
+    <table class="filetable">
+      <thead><tr><th>Problem</th><th>What to try</th></tr></thead>
+      <tbody>
+        <tr><td>Heat map is all dark</td><td>Check the shutter opened and the beam is on. Make sure the grid covers the loop. Ask staff before raising transmission.</td></tr>
+        <tr><td>Hot spot is at the edge of the grid</td><td>The crystal may extend past the grid. Draw a bigger grid and run again.</td></tr>
+        <tr><td>Scan is slow</td><td>Use larger cells, or a smaller grid around the loop only.</td></tr>
+        <tr><td>Task will not start, or the detector shows an error</td><td>Stop the queue and contact your LS-CAT beamline scientist. Do not restart services yourself.</td></tr>
+      </tbody>
+    </table>
+    <p class="alert"><strong>Every scan still exposes the crystal.</strong> X-ray centring uses a low dose, but avoid repeating it many times on the same spot.</p>
+  </section>
+
+  <p class="doc-updated">Running <a href="unattended.html">unattended</a>? X-ray centring happens automatically for every sample &mdash; you do not run it by hand.</p>
+</article>
+
+<!--#include virtual="trailer.html" -->

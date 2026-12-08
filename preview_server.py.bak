@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""
+Tiny local preview server that mimics ls-cat.org's real Apache setup closely
+enough to preview pages with SSI includes resolved:
+  - DocumentRoot = assets/
+  - /foo.html  -> assets/html/foo.html
+  - /foo.css   -> assets/css/foo.css
+  - /foo.{png,jpg,jpeg,gif,svg,ico,bmp,tiff} -> assets/images/foo.ext
+  - <!--#include virtual="X" --> is inlined from assets/html/X
+
+Run from the repo root:
+    python3 ~/ls_cat_preview_server.py
+Then open:
+    http://localhost:8000/synchwebOverview.html
+"""
+import http.server
+import re
+import os
+
+ROOT = os.path.join(os.getcwd(), "assets")
+INCLUDE_RE = re.compile(r'<!--#include\s+virtual="([^"]+)"\s*-->')
+IMG_EXTS = {"png", "jpg", "jpeg", "gif", "svg", "ico", "bmp", "tiff"}
+
+def resolve(url_path):
+    # /remote/... is the Remote Access Portal, a built single-page app served as
+    # real files. Mirrors the Apache rule: RewriteRule ^/remote(/.*)?$ - [L]
+    if url_path == "/remote" or url_path.startswith("/remote/"):
+        rel = url_path[len("/remote"):].lstrip("/") or "index.html"
+        if rel.endswith("/"):
+            rel += "index.html"
+        return os.path.join(ROOT, "remote", *rel.split("/"))
+
+    # Use only the last path segment, like the Apache rewrite rules do, so both
+    # /index.html and /assets/html/index.html (Dreamweaver's testing-server
+    # URLs) resolve to the same file.
+    name = url_path.rstrip("/").rsplit("/", 1)[-1]
+    if not name or name == "assets":
+        name = "index.html"
+    if "." not in name:
+        return None  # dynamic/php content, not supported by this preview server
+    ext = name.rsplit(".", 1)[1].lower()
+    if ext in IMG_EXTS:
+        return os.path.join(ROOT, "images", name)
+    return os.path.join(ROOT, ext, name)
+
+def render_includes(path, depth=0):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    if depth > 5:
+        return text
+    def sub(m):
+        inc_path = os.path.join(ROOT, "html", m.group(1))
+        if os.path.exists(inc_path):
+            return render_includes(inc_path, depth + 1)
+        return f"<!-- missing include: {m.group(1)} -->"
+    return INCLUDE_RE.sub(sub, text)
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"  # enables keep-alive so the browser
+                                     # doesn't reopen a connection per file
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        fs_path = resolve(path)
+        if not fs_path or not os.path.exists(fs_path):
+            body = f"not found: {path}".encode()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if fs_path.endswith(".html"):
+            body = render_includes(fs_path).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        else:
+            with open(fs_path, "rb") as f:
+                body = f.read()
+            ctype = "text/plain"
+            if fs_path.endswith(".css"):
+                ctype = "text/css"
+            elif fs_path.endswith(".svg"):
+                ctype = "image/svg+xml"
+            elif fs_path.endswith((".png",)):
+                ctype = "image/png"
+            elif fs_path.endswith((".jpg", ".jpeg")):
+                ctype = "image/jpeg"
+            elif fs_path.endswith(".woff2"):
+                ctype = "font/woff2"
+            elif fs_path.endswith(".js"):
+                ctype = "text/javascript"
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    def log_message(self, fmt, *args):
+        pass  # quiet
+
+if __name__ == "__main__":
+    if not os.path.isdir(ROOT):
+        raise SystemExit("Run this from the ls-cat.org repo root (no 'assets' dir found here).")
+    port = 8000
+    print(f"Serving {ROOT} with SSI includes resolved at http://localhost:{port}/")
+    print(f"Try: http://localhost:{port}/synchwebOverview.html")
+    server = http.server.ThreadingHTTPServer(("localhost", port), Handler)
+    server.daemon_threads = True
+    server.serve_forever()

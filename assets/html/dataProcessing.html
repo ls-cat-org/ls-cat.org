@@ -72,11 +72,23 @@
   in a viewer inside the page; the xia2 report is a good example.
 </p>
 <p>
-  If you need something not shown there, click the triangle icon on a dataset to reveal the raw
-  processing path on disk, generally following a pattern like
-  <code class="tbd">/&lt;lscat-data-root&gt;/&lt;beamline&gt;/&lt;year&gt;/&lt;proposal&gt;/processed/&lt;protein&gt;/&lt;sample&gt;/&lt;dataset&gt;/&lt;pipeline&gt;/</code>
-  &mdash; confirm the exact convention with LS-CAT staff. Processed files are generally kept on disk
-  longer than raw images.
+  If you need something not shown there, click the triangle icon on a dataset to reveal its path
+  on disk. Images are written first to the beamline staging disk:
+</p>
+<p>
+  <code>/eiger_temp/h5_img/visitor/localuser/esaf_<b>&lt;esaf&gt;</b>/<b>&lt;station&gt;</b>/<b>&lt;yyyymmdd&gt;</b>/RAW_DATA/<b>&lt;protein&gt;</b>/<b>&lt;protein&gt;-&lt;dataset&gt;</b>/</code>
+</p>
+<p>
+  and processing results are written to Lustre, under a directory built from the digits of your
+  ESAF number &mdash; ESAF 123456 becomes <code>1/2/3/4/5/6/e123456</code>:
+</p>
+<p>
+  <code>/lustre1/esafs/<b>&lt;e/s/a/f&gt;</b>/e<b>&lt;esaf&gt;</b>/<b>&lt;station&gt;</b>/<b>&lt;yyyymmdd&gt;</b>/PROCESSED_DATA/<b>&lt;protein&gt;</b>/<b>&lt;protein&gt;-&lt;dataset&gt;</b>/<b>&lt;pipeline&gt;</b>_<b>&lt;dataset&gt;</b>/</code>
+</p>
+<p>
+  Reading left to right, both paths carry your ESAF number, the station, the date of the visit,
+  then the protein acronym and the dataset directory. Under PROCESSED_DATA each pipeline writes
+  its own subdirectory, named for the pipeline and the dataset it processed.
 </p>
 <p>
   An archive button downloads a zipped copy of a pipeline's output. Result-type files can also be

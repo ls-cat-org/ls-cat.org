@@ -5,3 +5,7 @@ _review_build/
 _to_delete/
 .commit-msg.txt
 OPEN_ITEMS.md
+check_links.sh
+check_links.py
+_statuscheck/
+_statuscheck2/

@@ -141,6 +141,12 @@ main.home{padding-top:0;padding-bottom:0}
 .status-tile .detail{font-size:.82rem;color:#9FB0C4}
 .status-note{margin:12px 0 0;font-size:.78rem;color:#8193A9}
 .status-note a{color:#C9D4E2}
+.status-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+.status-foot .asof{margin:0;font-size:.78rem;color:#8193A9}
+.status-ring{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;font-size:.86rem;font-weight:600;color:#fff;text-decoration:none;background:var(--navy-2);border:1px solid var(--navy-line);border-radius:999px;transition:border-color .15s,background .15s}
+.status-ring::after{content:"\2197";font-size:.95em;color:#9FB0C4}
+.status-ring:hover,.status-ring:focus-visible{background:#1b2b40;border-color:#C9D4E2}
+.status-ring:hover::after,.status-ring:focus-visible::after{color:#fff}
 
 /* ---------- Key figures ---------- */
 .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
